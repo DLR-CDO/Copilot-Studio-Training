@@ -1,0 +1,792 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concept C · Minimalist product · Module 10</title>
+    <link rel="stylesheet" href="shared/base.css" />
+    <style>
+      /* Concept C: a follow-along tool. One stage on screen at a time, one step in focus, almost no chrome. */
+      html {
+        scroll-padding-top: 140px;
+      }
+      body {
+        background: var(--white);
+        padding-bottom: 80px;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-ui);
+        letter-spacing: -0.01em;
+      }
+
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--white);
+      }
+      .top-row {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        height: 56px;
+        padding: 0 20px;
+      }
+      .top-logo img {
+        height: 28px;
+        width: auto;
+      }
+      .switcher {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        min-height: 40px;
+        margin-left: 4px;
+        padding: 0 10px 0 12px;
+        border: 0;
+        border-left: 1px solid var(--line);
+        background: none;
+        font-weight: 600;
+        min-width: 0;
+      }
+      .switcher:hover {
+        color: var(--violet-text);
+      }
+      .switcher .n {
+        color: var(--muted);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+      .switcher .t {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .top-row .spacer {
+        flex: 1;
+      }
+
+      /* Course progress is the ten-segment line: one segment per module. */
+      .segs {
+        display: grid;
+        grid-template-columns: repeat(10, 1fr);
+        gap: 3px;
+        padding: 0 20px;
+      }
+      .segs a {
+        display: block;
+        padding: 6px 0 10px;
+      }
+      .segs a::before {
+        content: '';
+        display: block;
+        height: 4px;
+        border-radius: 2px;
+        background: var(--teal);
+        transition: height 160ms var(--ease);
+      }
+      .segs a:hover::before,
+      .segs a:focus-visible::before {
+        height: 8px;
+      }
+      .segs a[aria-current]::before {
+        background: var(--violet);
+      }
+      .segs a.is-done::before {
+        background: var(--teal);
+      }
+
+      .tabs {
+        position: relative;
+        display: flex;
+        gap: 4px;
+        padding: 0 12px;
+        border-bottom: 1px solid var(--line);
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .tab {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        height: 48px;
+        padding: 0 12px;
+        border: 0;
+        border-bottom: 2px solid transparent;
+        background: none;
+        color: var(--muted);
+        white-space: nowrap;
+      }
+      .tab:hover {
+        color: var(--navy);
+      }
+      .tab[aria-selected='true'] {
+        color: var(--navy);
+        font-weight: 600;
+        border-bottom-color: var(--violet);
+      }
+      .tab .mark {
+        display: grid;
+        place-items: center;
+        width: 20px;
+        height: 20px;
+        border-radius: 50%;
+        border: 1.5px solid #b9c0d0;
+        font-size: 0.75rem;
+        font-weight: 600;
+        color: var(--muted);
+      }
+      .tab .mark .ico {
+        display: none;
+        width: 12px;
+        height: 12px;
+        stroke-width: 2.6;
+      }
+      .tab.is-done .mark {
+        background: var(--teal);
+        border-color: var(--teal);
+        color: #fff;
+      }
+      .tab.is-done .mark .ico {
+        display: block;
+      }
+      .tab.is-done .mark .num {
+        display: none;
+      }
+      .tab .count {
+        font-size: 0.8125rem;
+        color: var(--muted);
+        font-weight: 400;
+        font-variant-numeric: tabular-nums;
+      }
+
+      main {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 40px 20px 48px;
+      }
+      .head h1 {
+        font-size: 1.75rem;
+        line-height: 1.2;
+        font-weight: 700;
+      }
+      .head .why {
+        margin-top: 8px;
+        font-size: 1.0625rem;
+        color: #3d4560;
+        max-width: 60ch;
+      }
+      .head .meta {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 12px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .meta li:not(:last-child)::after {
+        content: '·';
+        margin: 0 8px;
+      }
+      .meta .status {
+        color: var(--violet-text);
+        font-weight: 600;
+      }
+      .head details {
+        margin-top: 4px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .head summary {
+        cursor: pointer;
+        width: fit-content;
+        padding: 6px 0;
+      }
+      .head details p {
+        padding-bottom: 8px;
+        color: #3d4560;
+      }
+      .head details p + p {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        align-items: center;
+      }
+
+      [role='tabpanel'] {
+        margin-top: 32px;
+      }
+      [role='tabpanel']:focus-visible {
+        outline-offset: 8px;
+      }
+      section + section {
+        margin-top: 48px;
+      }
+      section > h2,
+      .sec-head h2 {
+        font-size: 1.125rem;
+        font-weight: 600;
+        margin-bottom: 12px;
+      }
+      .prose > * + * {
+        margin-top: 14px;
+      }
+      #concept .prose > p:first-child {
+        display: none;
+      }
+      #concept .prose > p:first-child + * {
+        margin-top: 0;
+      }
+      .gtk {
+        margin-top: 16px;
+        border-block: 1px solid var(--line);
+      }
+      .gtk[open] {
+        padding-bottom: 14px;
+      }
+      .diagram {
+        padding: 20px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+      }
+
+      /* Build: the current step is the screen. */
+      .sec-head {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 4px 16px;
+        margin-bottom: 8px;
+      }
+      .sec-head h2 {
+        margin: 0;
+      }
+      .sec-head .check {
+        font-weight: 400;
+        font-size: 0.9375rem;
+      }
+      .step {
+        grid-template-columns: 28px 1fr;
+        gap: 12px;
+        padding: 12px 12px;
+        margin: 0 -12px;
+        border-radius: var(--radius);
+      }
+      .step + .step {
+        margin-top: 2px;
+      }
+      .step-check {
+        grid-column: 1;
+        grid-row: 1;
+        width: 22px;
+        height: 22px;
+        margin: 2px 0 0 3px;
+      }
+      .step-n {
+        display: none;
+      }
+      .step-body {
+        grid-column: 2;
+        grid-row: 1;
+        min-width: 0;
+      }
+      .step-label::before {
+        content: attr(data-n) '. ';
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .steps:not(.show-all) .step:not(.is-current):not(.is-open) .step-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--muted);
+      }
+      .steps:not(.show-all) .step:not(.is-current):not(.is-open) .shot {
+        display: none;
+      }
+      .step.is-checked .step-label {
+        color: var(--muted);
+      }
+      .step.is-current {
+        padding: 20px 20px 20px 12px;
+        margin-block: 8px;
+        background: var(--paper);
+        box-shadow: inset 0 0 0 1px var(--line);
+      }
+      .step.is-current .step-label {
+        font-size: 1.125rem;
+        line-height: 1.55;
+        color: var(--navy);
+      }
+      .step.is-current .step-label::before {
+        color: var(--violet-text);
+        font-weight: 600;
+      }
+      .step.is-current .step-next {
+        display: inline-flex;
+        margin-top: 16px;
+      }
+      .all-done {
+        margin-top: 16px;
+      }
+      .quiet-note {
+        margin-top: 32px;
+        padding-top: 20px;
+        border-top: 1px solid var(--line);
+        font-size: 0.9375rem;
+        color: #3d4560;
+      }
+      .quiet-note h2 {
+        font-size: 0.9375rem;
+        margin-bottom: 8px;
+        color: var(--navy);
+      }
+
+      #try-it [data-slot] > p:first-child {
+        font-size: 1.125rem;
+        line-height: 1.55;
+      }
+      .finish {
+        margin-top: 48px;
+        padding: 24px;
+        border-radius: var(--radius);
+        background: var(--paper);
+        display: grid;
+        gap: 16px;
+        justify-items: start;
+      }
+      .finish h2 {
+        font-size: 1.125rem;
+        margin: 0;
+      }
+      .foot {
+        margin-top: 48px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      /* Bottom bar: always the one next thing to do */
+      .dock {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 40;
+        background: var(--white);
+        border-top: 1px solid var(--line);
+      }
+      .dock-in {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 12px 20px;
+      }
+      .dock p {
+        flex: 1;
+        min-width: 0;
+        font-size: 0.875rem;
+        color: var(--muted);
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      /* Module switcher */
+      .mods-dlg {
+        margin: 60px auto auto 20px;
+        width: min(400px, calc(100vw - 24px));
+        padding: 8px;
+      }
+      .mods-dlg[open] {
+        animation: pop-in 200ms var(--ease);
+      }
+      @keyframes pop-in {
+        from {
+          translate: 0 -6px;
+          opacity: 0;
+        }
+      }
+      .mods-dlg .course {
+        padding: 10px 12px 12px;
+        font-size: 0.875rem;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+      .mods-dlg .course strong {
+        display: block;
+        color: var(--navy);
+        font-size: 0.9375rem;
+      }
+      .mods-dlg ol {
+        padding: 6px 0;
+      }
+      .mods-dlg a {
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        gap: 8px;
+        align-items: center;
+        min-height: 40px;
+        padding: 4px 12px;
+        border-radius: 6px;
+        color: var(--navy);
+        text-decoration: none;
+        font-size: 0.9375rem;
+      }
+      .mods-dlg a:hover,
+      .mods-dlg a:focus-visible {
+        background: var(--paper);
+      }
+      .mods-dlg a .n {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .mods-dlg a .ico {
+        color: var(--teal-text);
+        width: 16px;
+        height: 16px;
+        stroke-width: 2.2;
+      }
+      .mods-dlg a[aria-current] {
+        font-weight: 600;
+        background: var(--violet-soft);
+      }
+      .mods-dlg a[aria-current] .s {
+        font-size: 0.8125rem;
+        font-weight: 400;
+        color: var(--violet-text);
+      }
+      .mods-dlg .pages {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        padding-top: 6px;
+        border-top: 1px solid var(--line);
+      }
+      .mods-dlg .pages a {
+        grid-template-columns: 1fr;
+      }
+
+      @media (max-width: 640px) {
+        html {
+          scroll-padding-top: 132px;
+        }
+        .top-row {
+          padding: 0 12px;
+          gap: 4px;
+        }
+        .top-logo img {
+          height: 24px;
+        }
+        .switcher .t {
+          max-width: 34vw;
+        }
+        .segs {
+          padding: 0 12px;
+        }
+        .tabs {
+          padding: 0 4px;
+        }
+        .tab {
+          padding: 0 10px;
+        }
+        main {
+          padding: 28px 16px 40px;
+        }
+        .head h1 {
+          font-size: 1.5rem;
+        }
+        .mods-dlg {
+          margin: 60px auto auto;
+        }
+        .dock-in {
+          padding: 10px 12px;
+        }
+        .dock .btn {
+          padding: 0 14px;
+          white-space: nowrap;
+        }
+        .dock p {
+          visibility: hidden;
+        }
+        .dock.on-build p {
+          visibility: visible;
+        }
+        .opts-tf {
+          grid-template-columns: 1fr 1fr;
+        }
+        .finish {
+          padding: 16px;
+        }
+      }
+      @media print {
+        .top,
+        .dock {
+          display: none;
+        }
+        [role='tabpanel'][hidden] {
+          display: block !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top no-print">
+      <div class="top-row">
+        <a class="top-logo" href="#" data-stub aria-label="Digital Realty, course home">
+          <img src="../public/assets/digital-realty-logo.png" width="680" height="265" alt="Digital Realty" />
+        </a>
+        <button class="switcher" type="button" data-open-mods aria-haspopup="dialog" aria-label="Module 10 of 10: Monitor &amp; improve. Change module"></button>
+        <span class="spacer"></span>
+        <button class="icon-btn" type="button" data-open-search aria-label="Search the course (Ctrl+K)"></button>
+        <button class="btn" type="button" data-open-settings style="min-height: 40px; padding: 0 12px; border-color: transparent; font-weight: 400">Settings</button>
+      </div>
+      <nav aria-label="Course progress, one segment per module"><ol class="segs" data-segs></ol></nav>
+      <div class="tabs" role="tablist" aria-label="Stages of this module" data-tabs></div>
+    </header>
+
+    <main id="main">
+      <header class="head" id="top">
+        <h1>Monitor &amp; improve</h1>
+        <p class="why" data-why></p>
+        <ul class="meta">
+          <li>Module 10 of 10</li>
+          <li>25 min</li>
+          <li>Standard harness</li>
+          <li class="status" data-bind="status"></li>
+        </ul>
+        <details>
+          <summary>About this module</summary>
+          <p data-harness></p>
+          <p><span data-freshness></span><button class="link-btn no-print" type="button" data-print>Print summary</button></p>
+        </details>
+      </header>
+
+      <div role="tabpanel" id="panel-learn" aria-labelledby="tab-learn" tabindex="0">
+        <section id="concept">
+          <h2>In plain words</h2>
+          <div class="prose" data-slot="concept"></div>
+          <div data-slot="goodToKnow"></div>
+        </section>
+        <section id="diagram">
+          <h2>Diagram</h2>
+          <div data-slot="diagram"></div>
+        </section>
+      </div>
+
+      <div role="tabpanel" id="panel-build" aria-labelledby="tab-build" tabindex="0" hidden>
+        <section id="build">
+          <div class="sec-head">
+            <h2>Build it</h2>
+            <label class="check"><input type="checkbox" data-show-all /> Show all steps in full</label>
+          </div>
+          <div data-slot="stepsProgress"></div>
+          <div data-slot="steps" style="margin-top: 16px"></div>
+          <p class="note note-good all-done" data-all-done data-after-steps tabindex="-1" hidden>
+            <strong>All 8 steps done</strong>Next, try it yourself and write down what happened.
+          </p>
+        </section>
+        <section id="tips" class="quiet-note">
+          <h2>Tips</h2>
+          <div data-slot="tips"></div>
+        </section>
+      </div>
+
+      <div role="tabpanel" id="panel-practice" aria-labelledby="tab-practice" tabindex="0" hidden>
+        <section id="try-it">
+          <h2>Try it</h2>
+          <div data-slot="tryIt"></div>
+        </section>
+        <section id="notes">
+          <h2>My notes</h2>
+          <div data-slot="notes"></div>
+        </section>
+      </div>
+
+      <div role="tabpanel" id="panel-check" aria-labelledby="tab-check" tabindex="0" hidden>
+        <section id="quiz">
+          <h2 tabindex="-1">Knowledge check</h2>
+          <div data-quiz-host></div>
+        </section>
+        <div class="finish no-print">
+          <h2>Finish this module</h2>
+          <div data-slot="completeBar" style="display: grid; gap: 16px; justify-items: start"></div>
+        </div>
+        <section id="go-deeper">
+          <h2>Go deeper</h2>
+          <div data-slot="goDeeper"></div>
+        </section>
+      </div>
+
+      <p class="foot no-print">Built by CDO · <a href="#" data-stub>Help and support</a></p>
+    </main>
+
+    <div class="dock no-print">
+      <div class="dock-in">
+        <button class="btn" type="button" data-dock-back></button>
+        <p data-dock-text></p>
+        <button class="btn btn-primary" type="button" data-dock-next></button>
+        <a class="btn" href="#" data-stub data-final hidden></a>
+      </div>
+    </div>
+
+    <dialog class="dlg mods-dlg" data-mods aria-label="Modules and course pages">
+      <p class="course"><strong>Copilot Studio Fundamentals: Build Your First Agent</strong><span data-bind="course-count"></span> modules complete</p>
+      <ol data-mods-list></ol>
+      <div class="pages">
+        <a href="#" data-stub>Final assessment</a>
+        <a href="#" data-stub>My certificate</a>
+        <a href="#" data-stub>Progress</a>
+        <a href="#" data-stub>Glossary</a>
+        <a href="#" data-stub>Cheat sheet</a>
+        <a href="#" data-stub>Resources</a>
+        <a href="#" data-stub>Help and support</a>
+        <a href="#" data-stub>Home</a>
+      </div>
+    </dialog>
+
+    <script src="shared/module10.js"></script>
+    <script>
+      const { M, icon } = M10
+      const $ = (s) => document.querySelector(s)
+      $('[data-open-search]').innerHTML = icon('search')
+      $('[data-open-mods]').innerHTML =
+        `<span class="n">10</span><span class="t">Monitor &amp; improve</span>${icon('chevron')}`
+      $('[data-why]').textContent = M.why
+      $('[data-freshness]').textContent = M.freshness
+      $('[data-harness]').innerHTML = M10.harnessNote()
+      $('[data-final]').innerHTML = `Take the final assessment${icon('right')}`
+      document.querySelectorAll('[data-slot]').forEach((el) => (el.innerHTML = M10[el.dataset.slot]()))
+      document
+        .querySelectorAll('.step-label')
+        .forEach((l, i) => l.setAttribute('data-n', String(i + 1)))
+
+      $('[data-segs]').innerHTML = M.modules
+        .map(([title], i) =>
+          i === 9
+            ? `<li><a href="#top" aria-current="page" title="10. ${title}" aria-label="Module 10: ${title}, current module" data-seg-current></a></li>`
+            : `<li><a href="#" data-stub title="${i + 1}. ${title}" aria-label="Module ${i + 1}: ${title}, complete"></a></li>`,
+        )
+        .join('')
+
+      $('[data-mods-list]').innerHTML = M.modules
+        .map(([title, time], i) =>
+          i === 9
+            ? `<li><a href="#top" aria-current="page" data-mods-here><span class="n">10</span><span>${title}</span><span class="s" data-bind="status"></span></a></li>`
+            : `<li><a href="#" data-stub><span class="n">${i + 1}</span><span>${title}<span class="sr-only">, complete</span></span>${icon('check')}</a></li>`,
+        )
+        .join('')
+
+      // Four stages instead of one long page. Each holds the same sections the course has today.
+      const STAGES = [
+        ['learn', 'Learn', ['concept', 'diagram'], 'Read the idea and the diagram'],
+        ['build', 'Build', ['build', 'tips'], ''],
+        ['practice', 'Practice', ['try-it', 'notes'], 'Try it and say what happened'],
+        ['check', 'Check', ['quiz', 'go-deeper'], 'Pass the knowledge check at 80%'],
+      ]
+      $('[data-tabs]').innerHTML = STAGES.map(
+        ([id, label], i) =>
+          `<button class="tab" role="tab" type="button" id="tab-${id}" aria-controls="panel-${id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" data-stage="${i}">
+            <span class="mark"><span class="num">${i + 1}</span>${icon('check')}</span>${label}${id === 'build' ? '<span class="count" data-bind="steps-count"></span>' : ''}<span class="sr-only" data-stage-sr></span>
+          </button>`,
+      ).join('')
+
+      let stage = 0
+      const tabs = [...document.querySelectorAll('.tab')]
+      function show(i, focusPanel) {
+        stage = i
+        tabs.forEach((t, k) => {
+          t.setAttribute('aria-selected', String(k === i))
+          t.tabIndex = k === i ? 0 : -1
+          document.getElementById(`panel-${STAGES[k][0]}`).hidden = k !== i
+        })
+        tabs[i].scrollIntoView({ block: 'nearest', inline: 'nearest' })
+        const back = $('[data-dock-back]')
+        back.hidden = i === 0
+        back.innerHTML = i === 0 ? '' : `${icon('left')}<span class="sr-only">Back to </span>${STAGES[i - 1][1]}`
+        const next = $('[data-dock-next]')
+        next.hidden = i === STAGES.length - 1
+        $('[data-final]').hidden = i !== STAGES.length - 1
+        if (i < STAGES.length - 1) next.innerHTML = `Continue to ${STAGES[i + 1][1]}${icon('right')}`
+        document.querySelector('.dock').classList.toggle('on-build', STAGES[i][0] === 'build')
+        dockText()
+        if (focusPanel) {
+          scrollTo({ top: 0 })
+          document.getElementById(`panel-${STAGES[i][0]}`).focus({ preventScroll: true })
+        }
+      }
+      function dockText() {
+        const p = M10.progress()
+        const text =
+          STAGES[stage][0] === 'build'
+            ? p.current === -1
+              ? 'All 8 steps done'
+              : `Step ${p.current + 1} of ${p.stepsTotal}`
+            : STAGES[stage][3]
+        $('[data-dock-text]').textContent = text
+      }
+      $('[data-tabs]').addEventListener('click', (e) => {
+        const t = e.target.closest('.tab')
+        if (t) show(Number(t.dataset.stage))
+      })
+      $('[data-tabs]').addEventListener('keydown', (e) => {
+        const move = { ArrowRight: 1, ArrowLeft: -1 }[e.key]
+        const to =
+          e.key === 'Home' ? 0 : e.key === 'End' ? tabs.length - 1 : move ? (stage + move + tabs.length) % tabs.length : null
+        if (to === null) return
+        e.preventDefault()
+        show(to)
+        tabs[to].focus()
+      })
+      $('[data-dock-back]').addEventListener('click', () => show(stage - 1, true))
+      $('[data-dock-next]').addEventListener('click', () => show(stage + 1, true))
+
+      // A link to a section opens the stage that holds it.
+      function openHash() {
+        const id = location.hash.slice(1)
+        const i = STAGES.findIndex((s) => s[2].includes(id))
+        if (i === -1) return
+        show(i)
+        document.getElementById(id).scrollIntoView()
+      }
+      addEventListener('hashchange', openHash)
+
+      document.addEventListener('m10:sync', (e) => {
+        const p = e.detail
+        const done = [true, p.done.build, p.tryDone, p.quizPassed]
+        tabs.forEach((t, i) => {
+          t.classList.toggle('is-done', done[i])
+          t.querySelector('[data-stage-sr]').textContent = done[i] ? ', done' : ''
+        })
+        $('[data-all-done]').hidden = p.current !== -1
+        $('[data-seg-current]').classList.toggle('is-done', p.complete)
+        dockText()
+      })
+
+      // In focus mode a collapsed step opens on click instead of being ticked by accident.
+      $('.steps').addEventListener('click', (e) => {
+        const label = e.target.closest('.step-label')
+        if (!label || $('.steps').classList.contains('show-all')) return
+        const li = label.closest('.step')
+        if (li.classList.contains('is-current') || li.classList.contains('is-open')) return
+        e.preventDefault()
+        li.classList.add('is-open')
+      })
+      $('[data-show-all]').addEventListener('change', (e) =>
+        $('.steps').classList.toggle('show-all', e.target.checked),
+      )
+
+      const mods = $('[data-mods]')
+      $('[data-open-mods]').addEventListener('click', () => mods.showModal())
+      mods.addEventListener('click', (e) => {
+        if (e.target === mods || e.target.closest('[data-mods-here]')) mods.close()
+      })
+
+      M10.init('c-minimal')
+      show(0)
+      openHash()
+    </script>
+  </body>
+</html>

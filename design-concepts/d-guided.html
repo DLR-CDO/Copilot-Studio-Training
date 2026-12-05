@@ -1,0 +1,1063 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concept D · Guided course · Module 10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared/base.css" />
+    <style>
+      /* Concept D: A's course sidebar, plus C's focused build step and a bar that always names the next action. */
+      body {
+        background: var(--white);
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: var(--font-display);
+        letter-spacing: -0.01em;
+      }
+
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 64px;
+        padding: 0 24px;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .top-logo img {
+        height: 34px;
+        width: auto;
+      }
+      .top-title {
+        flex: 1;
+        min-width: 0;
+        padding-left: 16px;
+        border-left: 1px solid var(--line);
+        font-weight: 600;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .top-search {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        width: 260px;
+        height: 40px;
+        padding: 0 12px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+        color: var(--muted);
+        text-align: left;
+      }
+      .top-search:hover {
+        border-color: #9aa3ba;
+      }
+      .top-search span {
+        flex: 1;
+      }
+      .top-search kbd {
+        font: 12px var(--font-ui);
+        padding: 1px 6px;
+        border: 1px solid var(--line);
+        border-radius: 4px;
+        background: var(--white);
+      }
+      .account {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        font-size: 0.875rem;
+      }
+      .account .btn {
+        min-height: 40px;
+        padding: 0 14px;
+        border-color: transparent;
+        font-weight: 400;
+      }
+      .account .btn:hover {
+        background: var(--paper);
+        border-color: transparent;
+      }
+      .menu-btn {
+        display: none;
+      }
+
+      .shell {
+        display: grid;
+        grid-template-columns: 312px minmax(0, 1fr);
+        max-width: 1320px;
+        margin: 0 auto;
+      }
+
+      /* Sidebar */
+      .side {
+        position: sticky;
+        top: 64px;
+        height: calc(100vh - 64px);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--line) transparent;
+        padding: 24px 16px 32px 24px;
+        border-right: 1px solid var(--line);
+        background: var(--paper);
+        font-size: 0.9375rem;
+      }
+      .side-progress {
+        padding: 0 8px 20px;
+      }
+      .side-progress p {
+        display: flex;
+        justify-content: space-between;
+        margin-bottom: 8px;
+        font-weight: 600;
+      }
+      .side-progress p span:last-child {
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .side h2 {
+        padding: 0 8px 8px;
+        font: 600 0.8125rem var(--font-ui);
+        color: var(--muted);
+        letter-spacing: 0;
+      }
+      .mods {
+        position: relative;
+      }
+      /* The track: one line through every module, read as the path through the course. */
+      .mods::before {
+        content: '';
+        position: absolute;
+        left: 19px;
+        top: 22px;
+        bottom: 22px;
+        width: 2px;
+        background: var(--line);
+      }
+      .mod {
+        position: relative;
+        display: grid;
+        grid-template-columns: 24px 1fr auto;
+        gap: 12px;
+        align-items: center;
+        min-height: 44px;
+        padding: 6px 8px;
+        border-radius: var(--radius);
+        color: var(--navy);
+        text-decoration: none;
+        line-height: 1.35;
+      }
+      .mod:hover {
+        background: #eef0f5;
+      }
+      .mod .dot {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: 24px;
+        height: 24px;
+        border-radius: 50%;
+        background: var(--teal);
+        color: #fff;
+        box-shadow: 0 0 0 4px var(--paper);
+      }
+      .mod:hover .dot {
+        box-shadow: 0 0 0 4px #eef0f5;
+      }
+      .mod .dot .ico {
+        width: 14px;
+        height: 14px;
+        stroke-width: 2.4;
+      }
+      .mod .time {
+        font-size: 0.8125rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .mod[aria-current='page'] {
+        background: var(--white);
+        font-weight: 600;
+        box-shadow: 0 0 0 1px var(--line);
+      }
+      .mod[aria-current='page'] .dot {
+        background: var(--white);
+        color: var(--violet-text);
+        border: 2px solid var(--violet);
+        box-shadow: none;
+        font: 600 0.75rem var(--font-ui);
+      }
+      .sections {
+        margin: 4px 0 8px 19px;
+        padding: 4px 0 4px 17px;
+        border-left: 2px solid var(--violet);
+      }
+      .sections a {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px;
+        min-height: 36px;
+        padding: 4px 8px;
+        border-radius: 6px;
+        color: #3d4560;
+        text-decoration: none;
+      }
+      .sections a:hover {
+        background: #eef0f5;
+      }
+      .sections a.is-here {
+        color: var(--violet-text);
+        font-weight: 600;
+        background: var(--violet-soft);
+      }
+      .sections .tick {
+        color: transparent;
+      }
+      .sections .is-done .tick {
+        color: var(--teal-text);
+      }
+      .sections .count {
+        font-size: 0.8125rem;
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .side-group {
+        margin-top: 20px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+      }
+      .side-group a {
+        display: flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 4px 8px;
+        border-radius: var(--radius);
+        color: var(--navy);
+        text-decoration: none;
+      }
+      .side-group a:hover {
+        background: #eef0f5;
+      }
+
+      /* Lesson */
+      main {
+        padding: 48px 48px 96px;
+      }
+      article {
+        max-width: 720px;
+        margin: 0 auto;
+      }
+      h1 {
+        font-size: 2.5rem;
+        line-height: 1.1;
+        font-weight: 700;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 0;
+        margin-top: 12px;
+        color: var(--muted);
+        font-size: 0.9375rem;
+      }
+      .meta li:not(:last-child)::after {
+        content: '·';
+        margin: 0 10px;
+      }
+      .meta .status {
+        color: var(--violet-text);
+        font-weight: 600;
+      }
+      .lead {
+        margin-top: 24px;
+        font-size: 1.25rem;
+        line-height: 1.5;
+        max-width: 60ch;
+      }
+      .fineprint {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: 8px 24px;
+        margin-top: 24px;
+        padding-top: 16px;
+        border-top: 1px solid var(--line);
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .harness {
+        margin-top: 8px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .harness summary {
+        cursor: pointer;
+        padding: 6px 0;
+        width: fit-content;
+      }
+      .harness p {
+        max-width: 64ch;
+        padding-bottom: 8px;
+        color: #3d4560;
+      }
+
+      section {
+        margin-top: 64px;
+      }
+      section > h2,
+      .sec-head h2 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin-bottom: 16px;
+      }
+      .prose > * + * {
+        margin-top: 16px;
+      }
+      /* The lead already carries this sentence; the source repeats it as the first paragraph. */
+      #concept .prose > p:first-child {
+        display: none;
+      }
+      #concept .prose > p:first-child + * {
+        margin-top: 0;
+      }
+      .gtk {
+        margin-top: 20px;
+        border-block: 1px solid var(--line);
+      }
+      .gtk[open] {
+        padding-bottom: 16px;
+      }
+
+      .diagram {
+        padding: 24px;
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+
+      .sec-head {
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: baseline;
+        gap: 4px 16px;
+      }
+      .sec-head h2 {
+        margin-bottom: 0;
+      }
+      .sec-head .count {
+        color: var(--muted);
+        font-variant-numeric: tabular-nums;
+      }
+      .sec-head .meter {
+        grid-column: 1 / -1;
+        margin: 12px 0 8px;
+      }
+      .step {
+        padding: 20px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .step-n {
+        width: 28px;
+        height: 28px;
+        display: grid;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--navy);
+        color: #fff;
+        font: 600 0.875rem var(--font-ui);
+        font-variant-numeric: tabular-nums;
+      }
+      .step.is-checked .step-n {
+        background: var(--teal);
+      }
+      .step.is-checked .step-label {
+        color: #3d4560;
+      }
+      .step-check {
+        width: 24px;
+        height: 24px;
+        margin: 2px 2px 0 8px;
+      }
+      .step .shot {
+        margin-bottom: 4px;
+      }
+
+      .tinted {
+        padding: 24px;
+        border-radius: var(--radius);
+        background: var(--paper);
+        border: 1px solid var(--line);
+      }
+      .tinted h2 {
+        font-size: 1.25rem;
+        margin-bottom: 12px;
+      }
+      #try-it.tinted {
+        background: var(--sun-soft);
+        border-color: #ecd9a8;
+      }
+      #try-it .hint {
+        color: #5c4a14;
+      }
+      #quiz.tinted {
+        background: var(--white);
+      }
+      #quiz .q:last-of-type {
+        padding-bottom: 8px;
+      }
+
+      .finish {
+        margin-top: 64px;
+        padding-top: 32px;
+        border-top: 2px solid var(--navy);
+        display: grid;
+        gap: 16px;
+        justify-items: start;
+      }
+      .finish h2 {
+        font-size: 1.25rem;
+      }
+      .pager {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 12px;
+        margin-top: 32px;
+      }
+      .pager .btn span {
+        font-weight: 400;
+        color: var(--muted);
+      }
+      .pager .btn-primary span {
+        color: inherit;
+      }
+      .foot {
+        margin-top: 48px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+      .scrim {
+        display: none;
+      }
+
+      @media (max-width: 1023px) {
+        .shell {
+          display: block;
+        }
+        .menu-btn {
+          display: inline-grid;
+          margin-left: -10px;
+        }
+        .top {
+          padding: 0 16px;
+          gap: 8px;
+        }
+        .top-title {
+          border: 0;
+          padding-left: 4px;
+        }
+        .top-search {
+          width: 44px;
+          padding: 0;
+          justify-content: center;
+          border-color: transparent;
+          background: none;
+          color: var(--navy);
+        }
+        .top-search span,
+        .top-search kbd,
+        .account .name {
+          display: none;
+        }
+        .side {
+          position: fixed;
+          inset: 0 auto 0 0;
+          z-index: 50;
+          width: min(340px, 88vw);
+          height: 100dvh;
+          padding: 16px;
+          translate: -100% 0;
+          visibility: hidden;
+          transition:
+            translate 280ms var(--ease),
+            visibility 0s 280ms;
+        }
+        .nav-open .side {
+          translate: 0 0;
+          visibility: visible;
+          transition: translate 280ms var(--ease);
+          box-shadow: 16px 0 40px -16px rgb(30 36 71 / 0.35);
+        }
+        .nav-open .scrim {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 45;
+          border: 0;
+          background: rgb(30 36 71 / 0.4);
+        }
+        main {
+          padding: 32px 20px 72px;
+        }
+        h1 {
+          font-size: 2rem;
+        }
+        .lead {
+          font-size: 1.125rem;
+        }
+        section {
+          margin-top: 48px;
+        }
+      }
+      @media (max-width: 560px) {
+        .top-logo img {
+          height: 24px;
+        }
+        .top-title {
+          font-size: 0.9375rem;
+        }
+        .step {
+          grid-template-columns: auto 1fr;
+          gap: 12px;
+        }
+        .step-check {
+          grid-column: 2;
+          grid-row: 2;
+          margin: 4px 0 0;
+        }
+        .tinted,
+        .diagram {
+          padding: 16px;
+        }
+        .opts-tf {
+          grid-template-columns: 1fr 1fr;
+        }
+        .pager .btn {
+          width: 100%;
+        }
+      }
+      @media print {
+        .top,
+        .side {
+          display: none;
+        }
+        .shell {
+          display: block;
+        }
+      }
+
+      /* Guided additions */
+      body {
+        padding-bottom: 76px;
+      }
+      .side {
+        padding-bottom: 104px;
+      }
+      .sec-head .check {
+        font-weight: 400;
+        font-size: 0.9375rem;
+        min-height: 32px;
+      }
+      .sec-head .tools {
+        display: flex;
+        align-items: center;
+        gap: 20px;
+      }
+      .step-body {
+        min-width: 0;
+      }
+      .steps:not(.show-all) .step:not(.is-current):not(.is-open) {
+        padding-block: 12px;
+        align-items: center;
+      }
+      .steps:not(.show-all) .step:not(.is-current):not(.is-open) .step-label {
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+        color: var(--muted);
+      }
+      .steps:not(.show-all) .step:not(.is-current):not(.is-open) .shot {
+        display: none;
+      }
+      .steps:not(.show-all) .step:not(.is-current):not(.is-open) .step-check {
+        margin-top: 0;
+      }
+      .step.is-current {
+        margin: 12px -20px;
+        padding: 24px 20px;
+        border: 1px solid var(--violet);
+        border-radius: var(--radius);
+        background: var(--paper);
+        scroll-margin-top: 96px;
+      }
+      .step.is-current .step-n {
+        background: var(--violet);
+      }
+      .step.is-current .step-label {
+        font-size: 1.125rem;
+        line-height: 1.55;
+      }
+      .step.is-current .step-next {
+        display: inline-flex;
+        margin-top: 16px;
+      }
+      .dock {
+        position: fixed;
+        inset: auto 0 0 0;
+        z-index: 42;
+        background: var(--white);
+        border-top: 1px solid var(--line);
+        box-shadow: 0 -8px 24px -16px rgb(30 36 71 / 0.25);
+      }
+      .dock-in {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        max-width: 1320px;
+        margin: 0 auto;
+        padding: 12px 48px 12px 24px;
+      }
+      .dock-text {
+        flex: 1;
+        min-width: 0;
+        line-height: 1.35;
+      }
+      .dock-text span {
+        display: block;
+        font-size: 0.8125rem;
+        color: var(--muted);
+      }
+      .dock-text strong {
+        display: block;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .dock .btn {
+        white-space: nowrap;
+      }
+      @media (max-width: 560px) {
+        .dock-in {
+          padding: 10px 16px;
+          gap: 12px;
+        }
+        .dock .btn {
+          padding: 0 14px;
+        }
+        .step.is-current {
+          margin-inline: -8px;
+          padding: 16px 12px;
+        }
+        .sec-head {
+          grid-template-columns: 1fr;
+        }
+        .steps:not(.show-all) .step:not(.is-current):not(.is-open) {
+          grid-template-columns: auto 1fr auto;
+        }
+        .steps:not(.show-all) .step:not(.is-current):not(.is-open) .step-check {
+          grid-column: auto;
+          grid-row: auto;
+          margin: 0;
+        }
+      }
+      .save-dlg {
+        width: min(520px, calc(100vw - 32px));
+        padding: 32px;
+      }
+      .save-dlg h2 {
+        font-size: 1.5rem;
+        line-height: 1.2;
+        margin-bottom: 12px;
+      }
+      .save-dlg p {
+        color: #3d4560;
+      }
+      .save-link {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        margin-top: 20px;
+        padding: 4px 4px 4px 14px;
+        border: 1px solid #b9c0d0;
+        border-radius: var(--radius);
+        background: var(--paper);
+      }
+      .save-link input {
+        flex: 1;
+        min-width: 0;
+        height: 44px;
+        border: 0;
+        background: none;
+        outline: none;
+        font-size: 0.9375rem;
+      }
+      .save-link .btn {
+        min-height: 40px;
+        padding: 0 14px;
+      }
+      .save-status {
+        min-height: 1.5em;
+        margin-top: 8px;
+        font-size: 0.875rem;
+        color: var(--teal-text) !important;
+      }
+      .save-dlg .btn-primary {
+        margin-top: 12px;
+        width: 100%;
+      }
+      .side-group button {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        width: 100%;
+        min-height: 40px;
+        padding: 4px 8px;
+        border: 0;
+        border-radius: var(--radius);
+        background: none;
+        text-align: left;
+        font-weight: 600;
+        color: var(--violet-text);
+      }
+      .side-group button:hover {
+        background: #eef0f5;
+      }
+      @media (max-width: 560px) {
+        .save-dlg {
+          padding: 24px 20px;
+        }
+      }
+      @media print {
+        .dock {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+
+    <header class="top no-print">
+      <button class="icon-btn menu-btn" type="button" aria-label="Open course navigation" aria-controls="side" aria-expanded="false" data-menu></button>
+      <a class="top-logo" href="#" data-stub aria-label="Digital Realty, course home">
+        <img src="../public/assets/digital-realty-logo.png" width="680" height="265" alt="Digital Realty" />
+      </a>
+      <p class="top-title">Copilot Studio Fundamentals: Build Your First Agent</p>
+      <button class="top-search" type="button" data-open-search aria-label="Search the course (Ctrl+K)"></button>
+      <div class="account">
+        <span class="name">Sample Learner</span>
+        <button class="btn" type="button" data-open-settings>Settings</button>
+      </div>
+    </header>
+
+    <div class="shell">
+      <nav class="side no-print" id="side" aria-label="Course">
+        <div class="side-progress">
+          <p><span>Your progress</span><span><span data-bind="course-count"></span> modules</span></p>
+          <div class="meter"><span data-bind="course-bar"></span></div>
+        </div>
+        <h2>Modules</h2>
+        <ol class="mods" data-mods></ol>
+        <div class="side-group">
+          <a href="#" data-stub>Final assessment</a>
+          <a href="#" data-stub>My certificate</a>
+          <a href="#" data-stub>Progress</a>
+        </div>
+        <div class="side-group">
+          <a href="#" data-stub>Glossary</a>
+          <a href="#" data-stub>Cheat sheet</a>
+          <a href="#" data-stub>Resources</a>
+          <a href="#" data-stub>Help and support</a>
+          <button type="button" data-open-save>Save this link</button>
+        </div>
+      </nav>
+      <button class="scrim" type="button" aria-label="Close course navigation" data-menu-close></button>
+
+      <main id="main">
+        <article id="top">
+          <header>
+            <h1>Monitor &amp; improve</h1>
+            <ul class="meta">
+              <li>Module 10 of 10</li>
+              <li>25 min</li>
+              <li>Standard harness</li>
+              <li class="status" data-bind="status"></li>
+            </ul>
+            <p class="lead" data-why></p>
+            <div class="fineprint">
+              <span data-freshness></span>
+              <button class="link-btn no-print" type="button" data-print>Print summary</button>
+            </div>
+            <details class="harness">
+              <summary>About the standard harness</summary>
+              <p data-harness></p>
+            </details>
+          </header>
+
+          <section id="concept">
+            <h2>In plain words</h2>
+            <div class="prose" data-slot="concept"></div>
+            <div data-slot="goodToKnow"></div>
+          </section>
+
+          <section id="diagram">
+            <h2>Diagram</h2>
+            <div data-slot="diagram"></div>
+          </section>
+
+          <section id="build">
+            <div class="sec-head">
+              <h2>Build it</h2>
+              <div class="tools">
+                <label class="check"><input type="checkbox" data-show-all /> Show all steps in full</label>
+                <p class="count"><span data-bind="steps-count"></span> steps</p>
+              </div>
+              <div data-slot="stepsProgress"></div>
+            </div>
+            <div data-slot="steps"></div>
+          </section>
+
+          <section id="tips" class="tinted">
+            <h2>Tips</h2>
+            <div data-slot="tips"></div>
+          </section>
+
+          <section id="try-it" class="tinted">
+            <h2>Try it</h2>
+            <div data-slot="tryIt"></div>
+          </section>
+
+          <section id="quiz" class="tinted">
+            <h2 tabindex="-1">Knowledge check</h2>
+            <div data-quiz-host></div>
+          </section>
+
+          <section id="notes">
+            <h2>My notes</h2>
+            <div data-slot="notes"></div>
+          </section>
+
+          <section id="go-deeper">
+            <h2>Go deeper</h2>
+            <div data-slot="goDeeper"></div>
+          </section>
+
+          <div class="finish no-print">
+            <h2>Finish this module</h2>
+            <div data-slot="completeBar" style="display: grid; gap: 16px; justify-items: start"></div>
+          </div>
+          <nav class="pager no-print" aria-label="Module navigation">
+            <a class="btn" href="#" data-stub data-prev></a>
+            <a class="btn" href="#" data-stub data-final></a>
+          </nav>
+          <p class="foot no-print">Built by CDO · <a href="#" data-stub>Help and support</a></p>
+        </article>
+      </main>
+    </div>
+
+    <dialog class="dlg save-dlg" data-save aria-labelledby="save-title" aria-describedby="save-body">
+      <h2 id="save-title">Save this link before you close the page</h2>
+      <p id="save-body">
+        You won't be able to open this course from Digital University again. Bookmark this page or copy the
+        link now, so you can come back and pick up where you left off.
+      </p>
+      <div class="save-link">
+        <input type="text" readonly value="https://copilotstudio-academy.azurewebsites.net" aria-label="Course link" data-save-url />
+        <button class="btn" type="button" data-save-copy>Copy link</button>
+      </div>
+      <p class="save-status" role="status" aria-live="polite" data-save-status></p>
+      <button class="btn btn-primary" type="button" data-save-done>I've saved it</button>
+    </dialog>
+
+    <div class="dock no-print" role="region" aria-label="Next step">
+      <div class="dock-in">
+        <p class="dock-text"><span>Next</span><strong data-dock-text aria-live="polite"></strong></p>
+        <button class="btn btn-primary" type="button" data-dock-go></button>
+      </div>
+    </div>
+
+    <script src="shared/module10.js"></script>
+    <script>
+      const { M, icon } = M10
+      document.querySelector('[data-menu]').innerHTML = icon('menu')
+      document.querySelector('[data-open-search]').innerHTML =
+        `${icon('search')}<span>Search</span><kbd>Ctrl K</kbd>`
+      document.querySelector('[data-why]').textContent = M.why
+      document.querySelector('[data-freshness]').textContent = M.freshness
+      document.querySelector('[data-harness]').innerHTML = M10.harnessNote()
+      document.querySelector('[data-prev]').innerHTML =
+        `${icon('left')}Previous <span>Channels &amp; publishing</span>`
+      document.querySelector('[data-final]').innerHTML = `Take the final assessment${icon('right')}`
+      document.querySelectorAll('[data-slot]').forEach((el) => (el.innerHTML = M10[el.dataset.slot]()))
+
+      // One list carries course position and in-module position; the right-hand mini map is gone.
+      document.querySelector('[data-mods]').innerHTML = M.modules
+        .map(([title, time], i) => {
+          const current = i === 9
+          const row = `<a class="mod" href="${current ? '#top' : '#'}" ${current ? 'aria-current="page"' : 'data-stub'}>
+              <span class="dot">${current ? i + 1 : icon('check')}</span>
+              <span>${title}<span class="sr-only">${current ? ', current module' : ', complete'}</span></span>
+              <span class="time">${time}</span>
+            </a>`
+          const sections = current
+            ? `<ul class="sections" aria-label="Sections of this module">${M.sections
+                .map(
+                  ([id, label]) =>
+                    `<li><a href="#${id}" data-done="${id}" data-spy="${id}"><span>${label}<span class="sr-only done-sr"></span></span>${
+                      id === 'build'
+                        ? '<span class="count" data-bind="steps-count"></span>'
+                        : `<span class="tick">${icon('check')}</span>`
+                    }</a></li>`,
+                )
+                .join('')}</ul>`
+            : ''
+          return `<li>${row}${sections}</li>`
+        })
+        .join('')
+
+      // Focus mode: a collapsed step opens on click instead of being ticked by accident.
+      const stepsEl = document.querySelector('.steps')
+      stepsEl.addEventListener('click', (e) => {
+        const label = e.target.closest('.step-label')
+        if (!label || stepsEl.classList.contains('show-all')) return
+        const li = label.closest('.step')
+        if (li.classList.contains('is-current') || li.classList.contains('is-open')) return
+        e.preventDefault()
+        li.classList.add('is-open')
+      })
+      document
+        .querySelector('[data-show-all]')
+        .addEventListener('change', (e) => stepsEl.classList.toggle('show-all', e.target.checked))
+
+      // The bar at the bottom always names the one next thing to do.
+      const dockText = document.querySelector('[data-dock-text]')
+      const dockGo = document.querySelector('[data-dock-go]')
+      let stepInView = false
+      let next = null
+      function renderDock() {
+        const p = M10.progress()
+        if (p.current !== -1) {
+          next = stepInView
+            ? { text: `Build it · step ${p.current + 1} of ${p.stepsTotal}`, label: 'Done, next step', act: 'step' }
+            : { text: `Build it · step ${p.current + 1} of ${p.stepsTotal}`, label: `Go to step ${p.current + 1}`, act: 'goto', target: '.step.is-current', focus: '.step.is-current .step-check' }
+        } else if (!p.tryDone) {
+          next = { text: 'Try it, and write what happened', label: 'Go to Try it', act: 'goto', target: '#try-it', focus: '#reflection' }
+        } else if (!p.quizPassed) {
+          next = { text: 'Pass the knowledge check', label: 'Go to the knowledge check', act: 'goto', target: '#quiz', focus: '#quiz h2' }
+        } else if (!p.complete) {
+          next = { text: 'Everything is done', label: 'Mark module complete', act: 'complete' }
+        } else {
+          next = { text: 'Module 10 complete', label: 'Take the final assessment', act: 'final' }
+        }
+        if (dockText.textContent !== next.text) dockText.textContent = next.text
+        dockGo.innerHTML = `${next.label}${icon('right')}`
+      }
+      dockGo.addEventListener('click', () => {
+        if (next.act === 'step') {
+          document.querySelector('.step.is-current .step-next').click()
+          document.querySelector('.step.is-current, #try-it')?.scrollIntoView({ block: 'center' })
+        } else if (next.act === 'goto') {
+          document.querySelector(next.target).scrollIntoView({ block: 'center' })
+          document.querySelector(next.focus)?.focus({ preventScroll: true })
+        } else if (next.act === 'complete') {
+          document.querySelector('[data-complete]').click()
+        } else {
+          document.querySelector('[data-final]').click()
+        }
+      })
+      const stepWatch = new IntersectionObserver(
+        (entries) => {
+          stepInView = entries.some((en) => en.isIntersecting)
+          renderDock()
+        },
+        { rootMargin: '-15% 0px -25% 0px' },
+      )
+      document.addEventListener('m10:sync', () => {
+        stepWatch.disconnect()
+        stepInView = false
+        const cur = document.querySelector('.step.is-current')
+        if (cur) stepWatch.observe(cur)
+        renderDock()
+      })
+
+      M10.init('d-guided')
+
+      // Save-the-link popup: shows on every visit until the learner confirms they saved it.
+      const SAVED_KEY = 'course-link-saved'
+      const save = document.querySelector('[data-save]')
+      const saved = () => {
+        try {
+          return localStorage.getItem(SAVED_KEY) === 'yes'
+        } catch {
+          return false
+        }
+      }
+      document.querySelector('[data-save-copy]').addEventListener('click', async () => {
+        const field = document.querySelector('[data-save-url]')
+        const status = document.querySelector('[data-save-status]')
+        try {
+          await navigator.clipboard.writeText(field.value)
+          status.textContent = 'Link copied. Paste it somewhere you will find it again.'
+        } catch {
+          field.select()
+          status.textContent = 'The link is selected. Copy it now.'
+        }
+      })
+      document.querySelector('[data-save-done]').addEventListener('click', () => {
+        try {
+          localStorage.setItem(SAVED_KEY, 'yes')
+        } catch {
+          /* The popup simply shows again next visit. */
+        }
+        save.close()
+      })
+      document.querySelector('[data-open-save]').addEventListener('click', () => {
+        document.querySelector('[data-save-status]').textContent = ''
+        save.showModal()
+      })
+      if (!saved()) save.showModal()
+
+      // Mobile drawer
+      const menu = document.querySelector('[data-menu]')
+      const setNav = (open) => {
+        document.body.classList.toggle('nav-open', open)
+        menu.setAttribute('aria-expanded', String(open))
+        if (open) document.querySelector('.side a').focus()
+        else if (document.activeElement.closest('.side')) menu.focus()
+      }
+      menu.addEventListener('click', () => setNav(!document.body.classList.contains('nav-open')))
+      document.querySelector('[data-menu-close]').addEventListener('click', () => setNav(false))
+      document.querySelector('.side').addEventListener('click', (e) => {
+        if (e.target.closest('a')) setNav(false)
+      })
+      document.addEventListener('keydown', (e) => e.key === 'Escape' && setNav(false))
+
+      // Mark the section being read
+      const spy = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return
+            document
+              .querySelectorAll('[data-spy]')
+              .forEach((a) => a.classList.toggle('is-here', a.dataset.spy === en.target.id))
+          }),
+        { rootMargin: '-20% 0px -70% 0px' },
+      )
+      M.sections.forEach(([id]) => spy.observe(document.getElementById(id)))
+    </script>
+  </body>
+</html>

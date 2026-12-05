@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Design concepts · Copilot Studio Fundamentals</title>
+    <link rel="stylesheet" href="shared/base.css" />
+    <style>
+      body { background: var(--white); }
+      main { max-width: 1080px; margin: 0 auto; padding: 56px 24px 96px; }
+      .logo { height: 40px; width: auto; }
+      h1 { margin-top: 40px; font-size: 2.25rem; line-height: 1.15; letter-spacing: -0.015em; }
+      .intro { margin-top: 16px; max-width: 64ch; font-size: 1.125rem; color: #3d4560; }
+      .concepts { margin-top: 56px; border-top: 2px solid var(--navy); }
+      .concept { display: grid; grid-template-columns: 3rem minmax(0, 1fr) minmax(0, 1.3fr) auto; gap: 16px 32px; align-items: start; padding: 32px 0; border-bottom: 1px solid var(--line); }
+      .concept .l { font-size: 1.5rem; font-weight: 700; color: var(--muted); }
+      .concept h2 { font-size: 1.375rem; line-height: 1.25; }
+      .concept h2 + p { margin-top: 6px; color: #3d4560; }
+      .concept dl { margin: 0; display: grid; gap: 10px; font-size: 0.9375rem; }
+      .concept dt { font-weight: 600; }
+      .concept dd { margin: 0; color: #3d4560; }
+      h2.sub { margin-top: 64px; font-size: 1.375rem; }
+      .same { margin-top: 16px; max-width: 70ch; }
+      @media (max-width: 860px) {
+        .concept { grid-template-columns: 2rem minmax(0, 1fr); }
+        .concept dl, .concept .btn { grid-column: 2; }
+        .concept .btn { justify-self: start; }
+        h1 { font-size: 1.75rem; }
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <img class="logo" src="../public/assets/digital-realty-logo.png" width="680" height="265" alt="Digital Realty" />
+      <h1>Four directions for the course, shown on Module 10</h1>
+      <p class="intro">
+        Each preview is a working page with the real Module 10 content: tick steps, open a screenshot, take the
+        knowledge check, mark the module complete. Modules 1 to 9 are shown as complete and the first three build
+        steps as done. Nothing here touches the live course.
+      </p>
+
+      <div class="concepts">
+        <article class="concept">
+          <span class="l" aria-hidden="true">A</span>
+          <div>
+            <h2>Modern enterprise</h2>
+            <p>A course workspace. One navigation column holds everything.</p>
+          </div>
+          <dl>
+            <div><dt>Navigation</dt><dd>One sidebar: a progress track through the ten modules, with this module's sections nested under it. It replaces today's top link row, sidebar and right-hand mini map.</dd></div>
+            <div><dt>Best when</dt><dd>Learners jump between modules and reference pages often, on a wide screen.</dd></div>
+            <div><dt>Trade-off</dt><dd>The most familiar of the three, so the least distinctive.</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="a-enterprise.html">Open A</a>
+        </article>
+        <article class="concept">
+          <span class="l" aria-hidden="true">B</span>
+          <div>
+            <h2>Premium editorial</h2>
+            <p>The module as a chapter. Reading comes first.</p>
+          </div>
+          <dl>
+            <div><dt>Navigation</dt><dd>No sidebar. A section rail follows you down the chapter, and the course lives in a Contents sheet. Glossary terms and tips sit in the margin, so nothing needs a click to read.</dd></div>
+            <div><dt>Best when</dt><dd>Understanding matters more than speed, and the course should feel considered.</dd></div>
+            <div><dt>Trade-off</dt><dd>The longest page. Moving between modules takes one more click.</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="b-editorial.html">Open B</a>
+        </article>
+        <article class="concept">
+          <span class="l" aria-hidden="true">C</span>
+          <div>
+            <h2>Minimalist product</h2>
+            <p>A follow-along tool for working beside Copilot Studio.</p>
+          </div>
+          <dl>
+            <div><dt>Navigation</dt><dd>Four stages replace the long page: Learn, Build, Practice, Check. Build shows one step in focus, and a bar at the bottom always names the next thing to do.</dd></div>
+            <div><dt>Best when</dt><dd>Learners keep the course in a narrow window next to the portal and want to be told what is next.</dd></div>
+            <div><dt>Trade-off</dt><dd>Content is split across stages, so you can't skim the whole module in one scroll (printing still shows it all).</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="c-minimal.html">Open C</a>
+        </article>
+        <article class="concept">
+          <span class="l" aria-hidden="true">D</span>
+          <div>
+            <h2>Guided course</h2>
+            <p>Recommended. A's course sidebar with C's guidance.</p>
+          </div>
+          <dl>
+            <div><dt>Navigation</dt><dd>The same sidebar as A: every module with its tick, and this module's sections underneath. The whole module stays on one page.</dd></div>
+            <div><dt>What it adds</dt><dd>A bar at the bottom that always names the next thing to do, and a Build section that shows the current step in focus with finished steps folded to one line.</dd></div>
+            <div><dt>Trade-off</dt><dd>The bar takes a strip of the screen at all times.</dd></div>
+          </dl>
+          <a class="btn btn-primary" href="d-guided.html">Open D</a>
+        </article>
+      </div>
+
+      <h2 class="sub">The same in all three</h2>
+      <ul class="points same">
+        <li>The Digital Realty logo file, unmodified, and the current navy, teal, violet and sun palette.</li>
+        <li>Every section, sentence, screenshot and link of Module 10, plus the diagram, glossary definitions, notes, Try it and the completion rules.</li>
+        <li>Keyboard access, visible focus, 44 px touch targets, reduced-motion support and text contrast of at least 4.5:1.</li>
+        <li>Light theme only in these previews. Dark mode stays in the real build.</li>
+      </ul>
+    </main>
+    <script>
+      const s = document.createElement('div'); s.className = 'pv-strip'
+      s.innerHTML = '<span>Design preview · not the live course</span><nav aria-label="Design concepts"><a href="index.html" aria-current="page">Overview</a><a href="a-enterprise.html">A · Enterprise</a><a href="b-editorial.html">B · Editorial</a><a href="c-minimal.html">C · Minimal</a><a href="d-guided.html">D · Guided</a></nav>'
+      document.body.prepend(s)
+    </script>
+  </body>
+</html>

@@ -1,0 +1,857 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Concept B · Premium editorial · Module 10</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,400..700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="shared/base.css" />
+    <style>
+      /* Concept B: the module is a chapter. Reading comes first; the course steps back into a contents sheet. */
+      :root {
+        --font-read: 'Literata', Georgia, 'Times New Roman', serif;
+        --navy-deep: #12162b;
+        --on-navy: #c9cee3;
+        --teal-bright: #3cbcb4;
+      }
+      html {
+        scroll-padding-top: 128px;
+      }
+      body {
+        background: var(--white);
+      }
+
+      .read-progress {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 50;
+        height: 3px;
+        background: var(--teal);
+        transform-origin: 0 50%;
+        scale: 0 1;
+      }
+      .top {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: var(--white);
+        border-bottom: 1px solid var(--line);
+      }
+      .top-row {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        height: 64px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 32px;
+      }
+      .top-logo img {
+        height: 32px;
+        width: auto;
+      }
+      .top-title {
+        flex: 1;
+        min-width: 0;
+        font-family: var(--font-read);
+        font-size: 1.0625rem;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+      .top .btn {
+        min-height: 40px;
+        padding: 0 14px;
+        font-weight: 400;
+        border-color: transparent;
+      }
+      .top .btn:hover {
+        background: var(--paper);
+      }
+      .top .btn-contents {
+        border-color: var(--line);
+        font-weight: 600;
+      }
+
+      /* Section rail: where you are in the chapter */
+      .rail {
+        border-top: 1px solid var(--line);
+      }
+      .rail ul {
+        position: relative;
+        display: flex;
+        gap: 4px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 0 24px;
+        overflow-x: auto;
+        scrollbar-width: none;
+      }
+      .rail a {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        height: 44px;
+        padding: 0 8px;
+        white-space: nowrap;
+        font-size: 0.875rem;
+        color: var(--muted);
+        text-decoration: none;
+        border-bottom: 2px solid transparent;
+      }
+      .rail a:hover {
+        color: var(--navy);
+      }
+      .rail a.is-here {
+        color: var(--navy);
+        font-weight: 600;
+        border-bottom-color: var(--navy);
+      }
+      .rail .ico {
+        display: none;
+        width: 14px;
+        height: 14px;
+        stroke-width: 2.4;
+        color: var(--teal-text);
+      }
+      .rail .is-done .ico {
+        display: block;
+      }
+
+      /* Opening */
+      .opening {
+        background: var(--navy);
+        color: var(--white);
+      }
+      .opening-in {
+        display: grid;
+        grid-template-columns: auto minmax(0, 1fr);
+        gap: 8px 48px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 72px 32px 64px;
+        align-items: start;
+      }
+      .numeral {
+        font: 400 6rem/0.85 var(--font-read);
+        color: var(--teal-bright);
+        font-variant-numeric: lining-nums;
+      }
+      .numeral small {
+        display: block;
+        margin-top: 16px;
+        font: 0.875rem/1.4 var(--font-ui);
+        color: var(--on-navy);
+      }
+      h1 {
+        font: 500 clamp(2.5rem, 5vw, 4rem) / 1.05 var(--font-read);
+        letter-spacing: -0.015em;
+      }
+      .standfirst {
+        margin-top: 24px;
+        max-width: 30em;
+        font: 400 1.5rem/1.45 var(--font-read);
+        color: #eef0f8;
+      }
+      .opening .meta {
+        display: flex;
+        flex-wrap: wrap;
+        margin-top: 32px;
+        font-size: 0.9375rem;
+        color: var(--on-navy);
+      }
+      .meta li:not(:last-child)::after {
+        content: '·';
+        margin: 0 10px;
+      }
+      .opening .status {
+        color: var(--white);
+        font-weight: 600;
+      }
+      .colophon {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 16px 32px;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: 4px 24px;
+        font-size: 0.875rem;
+        color: var(--muted);
+        border-bottom: 1px solid var(--line);
+      }
+      .colophon details {
+        flex: 1 1 100%;
+      }
+      .colophon summary {
+        cursor: pointer;
+        width: fit-content;
+        padding: 4px 0;
+      }
+      .colophon details p {
+        max-width: 68ch;
+        padding: 4px 0 8px;
+        color: #3d4560;
+      }
+
+      /* Chapter body: a reading column and a margin */
+      .sec {
+        display: grid;
+        grid-template-columns: minmax(0, 680px) minmax(0, 300px);
+        column-gap: 72px;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 72px 32px 0;
+      }
+      .sec > * {
+        grid-column: 1;
+      }
+      .sec > aside {
+        grid-column: 2;
+        grid-row: 1 / span 20;
+        align-self: start;
+        padding-top: 64px;
+      }
+      .sec > h2 {
+        font: 500 2rem/1.15 var(--font-read);
+        letter-spacing: -0.01em;
+        margin-bottom: 24px;
+      }
+      .prose,
+      .step-label,
+      .q legend {
+        font-family: var(--font-read);
+      }
+      .prose {
+        font-size: 1.125rem;
+        line-height: 1.7;
+      }
+      .prose > * + * {
+        margin-top: 20px;
+      }
+      #concept .prose > p:first-child {
+        display: none;
+      }
+      #concept .prose > p:first-child + * {
+        margin-top: 0;
+      }
+      .points li::before {
+        top: 0.75em;
+      }
+      .ui {
+        font-family: var(--font-ui);
+        font-size: 0.92em;
+      }
+      .gtk {
+        margin-top: 28px;
+        border-block: 1px solid var(--line);
+      }
+      .gtk summary {
+        font-family: var(--font-ui);
+      }
+      .gtk[open] {
+        padding-bottom: 20px;
+      }
+
+      /* Margin notes */
+      .margin h3 {
+        font: 600 0.9375rem/1.4 var(--font-ui);
+        margin-bottom: 12px;
+        padding-bottom: 8px;
+        border-bottom: 1px solid var(--navy);
+      }
+      .margin dl {
+        margin: 0;
+        display: grid;
+        gap: 16px;
+        font-size: 0.875rem;
+        line-height: 1.55;
+      }
+      .margin dt {
+        font-weight: 600;
+      }
+      .margin dd {
+        margin: 2px 0 0;
+        color: #3d4560;
+      }
+      .margin .points {
+        font-size: 0.9375rem;
+        line-height: 1.55;
+        color: #3d4560;
+      }
+      .margin .tally {
+        margin-bottom: 28px;
+      }
+      .margin .tally p {
+        display: flex;
+        align-items: baseline;
+        gap: 8px;
+        margin-bottom: 10px;
+        font-size: 0.9375rem;
+        color: var(--muted);
+      }
+      .margin .tally strong {
+        font: 500 2rem/1 var(--font-read);
+        color: var(--navy);
+        font-variant-numeric: tabular-nums lining-nums;
+      }
+
+      .diagram {
+        padding: 32px;
+        background: var(--paper);
+        border-radius: var(--radius);
+      }
+
+      /* Procedure */
+      .steps {
+        border-top: 1px solid var(--navy);
+      }
+      .step {
+        grid-template-columns: 3rem 1fr auto;
+        gap: 12px;
+        padding: 24px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .step-n {
+        font: 400 1.75rem/1.2 var(--font-read);
+        color: var(--muted);
+        font-variant-numeric: lining-nums;
+      }
+      .step.is-checked .step-n {
+        color: var(--teal-text);
+      }
+      .step-label {
+        font-size: 1.125rem;
+        line-height: 1.65;
+      }
+      .step-check {
+        width: 24px;
+        height: 24px;
+        margin-top: 6px;
+      }
+
+      /* Try it: the one full-width tinted passage in the chapter */
+      .band {
+        margin-top: 72px;
+        background: var(--sun-soft);
+      }
+      .band .sec {
+        padding-top: 56px;
+        padding-bottom: 56px;
+      }
+      .band .prompt {
+        font: 400 1.5rem/1.45 var(--font-read);
+        margin-bottom: 8px;
+      }
+      .band .hint {
+        color: #5c4a14;
+      }
+      .band [data-slot] > p:first-child {
+        font: 400 1.5rem/1.45 var(--font-read);
+        margin-bottom: 8px;
+      }
+
+      .q legend {
+        font-size: 1.25rem;
+        font-weight: 500;
+        line-height: 1.4;
+      }
+      .q-n {
+        color: var(--muted);
+      }
+      .q {
+        padding: 28px 0;
+      }
+      #notes textarea {
+        font-family: var(--font-read);
+        font-size: 1.0625rem;
+        line-height: 1.6;
+      }
+      .links a {
+        font-family: var(--font-read);
+        font-size: 1.0625rem;
+        padding: 14px 0;
+      }
+
+      /* Close */
+      .close {
+        margin-top: 96px;
+        background: var(--navy);
+        color: var(--white);
+      }
+      .close-in {
+        display: grid;
+        grid-template-columns: minmax(0, 680px) minmax(0, 300px);
+        column-gap: 72px;
+        align-items: end;
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 64px 32px;
+      }
+      .close h2 {
+        font: 500 2rem/1.15 var(--font-read);
+        margin-bottom: 20px;
+      }
+      .close .reqs {
+        margin-bottom: 24px;
+      }
+      .close .reqs li {
+        color: var(--on-navy);
+      }
+      .close .reqs li.is-done {
+        color: var(--white);
+      }
+      .close .reqs .ico {
+        border-color: #6f7799;
+      }
+      .close .reqs li.is-done .ico {
+        background: var(--teal-bright);
+        border-color: var(--teal-bright);
+        color: var(--navy-deep);
+      }
+      .close .btn:disabled {
+        background: rgb(255 255 255 / 0.1);
+        border-color: transparent;
+        color: var(--on-navy);
+      }
+      .close .btn.is-complete:disabled {
+        background: var(--teal-bright);
+        color: var(--navy-deep);
+      }
+      .close .hint {
+        margin-top: 12px;
+        color: var(--on-navy);
+        min-height: 1.5em;
+      }
+      .close :focus-visible {
+        outline-color: var(--white);
+      }
+      .onward {
+        display: grid;
+        gap: 12px;
+      }
+      .onward a {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        min-height: 48px;
+        padding: 10px 0;
+        border-top: 1px solid #4a5182;
+        color: var(--white);
+        text-decoration: none;
+      }
+      .onward a:hover {
+        color: var(--teal-bright);
+      }
+      .onward a.btn-primary {
+        padding: 10px 16px;
+        border: 0;
+        border-radius: var(--radius);
+        background: var(--white);
+        color: var(--navy);
+        font-weight: 600;
+      }
+      .foot {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 24px 32px 40px;
+        font-size: 0.875rem;
+        color: var(--muted);
+      }
+
+      /* Contents sheet */
+      .sheet {
+        margin: 0 0 0 auto;
+        width: min(440px, 100vw);
+        max-width: none;
+        height: 100dvh;
+        max-height: none;
+        padding: 24px 28px 32px;
+        border-radius: 0;
+        overflow-y: auto;
+      }
+      .sheet[open] {
+        animation: sheet-in 320ms var(--ease);
+      }
+      @keyframes sheet-in {
+        from {
+          translate: 40px 0;
+          opacity: 0;
+        }
+      }
+      .sheet-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      .sheet h2 {
+        font: 500 1.5rem var(--font-read);
+        margin: 0;
+      }
+      .sheet .tally {
+        margin: 12px 0 20px;
+        font-size: 0.9375rem;
+        color: var(--muted);
+      }
+      .sheet .tally .meter {
+        margin-top: 8px;
+      }
+      .toc a {
+        display: grid;
+        grid-template-columns: 2rem 1fr auto;
+        gap: 8px;
+        align-items: baseline;
+        padding: 12px 0;
+        border-top: 1px solid var(--line);
+        color: var(--navy);
+        text-decoration: none;
+      }
+      .toc a:hover .t {
+        text-decoration: underline;
+      }
+      .toc .n {
+        font: 400 1.125rem var(--font-read);
+        color: var(--muted);
+        font-variant-numeric: lining-nums;
+      }
+      .toc .t {
+        font: 400 1.125rem/1.35 var(--font-read);
+      }
+      .toc .s {
+        font-size: 0.8125rem;
+        color: var(--teal-text);
+      }
+      .toc a[aria-current] .t {
+        font-weight: 600;
+      }
+      .toc a[aria-current] .s {
+        color: var(--violet-text);
+        font-weight: 600;
+      }
+      .sheet-links {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 0 24px;
+        margin-top: 8px;
+        padding-top: 16px;
+        border-top: 1px solid var(--navy);
+      }
+      .sheet-links a {
+        display: flex;
+        align-items: center;
+        min-height: 44px;
+        color: var(--navy);
+        text-decoration: none;
+      }
+      .sheet-links a:hover {
+        text-decoration: underline;
+      }
+
+      @media (max-width: 960px) {
+        .sec,
+        .close-in {
+          grid-template-columns: minmax(0, 1fr);
+          max-width: 744px;
+        }
+        .sec > aside {
+          grid-column: 1;
+          grid-row: auto;
+          padding: 20px;
+          margin-top: 32px;
+          background: var(--paper);
+          border-radius: var(--radius);
+        }
+        .margin .tally {
+          display: none;
+        }
+        .onward {
+          margin-top: 40px;
+        }
+        .opening-in,
+        .colophon,
+        .foot,
+        .top-row {
+          max-width: 744px;
+        }
+      }
+      @media (max-width: 640px) {
+        html {
+          scroll-padding-top: 116px;
+        }
+        .top-row {
+          height: 56px;
+          padding: 0 16px;
+          gap: 8px;
+        }
+        .top-logo img {
+          height: 26px;
+        }
+        .top-title,
+        .top .btn-text {
+          display: none;
+        }
+        .top-row .spacer {
+          flex: 1;
+        }
+        .rail ul {
+          padding: 0 8px;
+        }
+        .opening-in {
+          grid-template-columns: 1fr;
+          padding: 40px 20px;
+        }
+        .numeral {
+          font-size: 3.5rem;
+          display: flex;
+          align-items: baseline;
+          gap: 12px;
+        }
+        .numeral small {
+          margin: 0;
+        }
+        .standfirst,
+        .band [data-slot] > p:first-child {
+          font-size: 1.25rem;
+        }
+        .colophon,
+        .foot {
+          padding-inline: 20px;
+        }
+        .sec {
+          padding: 56px 20px 0;
+        }
+        .sec > h2,
+        .close h2 {
+          font-size: 1.625rem;
+        }
+        .band .sec {
+          padding-block: 40px;
+        }
+        .step {
+          grid-template-columns: 2rem 1fr auto;
+        }
+        .step-n {
+          font-size: 1.375rem;
+        }
+        .diagram {
+          padding: 16px;
+        }
+        .close-in {
+          padding: 48px 20px;
+        }
+        .opts-tf {
+          grid-template-columns: 1fr 1fr;
+        }
+      }
+      @media print {
+        .top,
+        .read-progress,
+        .close {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="read-progress no-print" data-read-progress aria-hidden="true"></div>
+
+    <header class="top no-print">
+      <div class="top-row">
+        <a class="top-logo" href="#" data-stub aria-label="Digital Realty, course home">
+          <img src="../public/assets/digital-realty-logo.png" width="680" height="265" alt="Digital Realty" />
+        </a>
+        <p class="top-title">Copilot Studio Fundamentals: Build Your First Agent</p>
+        <span class="spacer"></span>
+        <button class="btn" type="button" data-open-search aria-label="Search the course (Ctrl+K)"></button>
+        <button class="btn btn-text" type="button" data-open-settings>Settings</button>
+        <button class="btn btn-contents" type="button" data-open-contents>Contents</button>
+      </div>
+      <nav class="rail" aria-label="Sections of this module"><ul data-rail></ul></nav>
+    </header>
+
+    <main id="main">
+      <header class="opening" id="top">
+        <div class="opening-in">
+          <p class="numeral" aria-hidden="true">10<small>of 10 modules</small></p>
+          <div>
+            <h1><span class="sr-only">Module 10 of 10: </span>Monitor &amp; improve</h1>
+            <p class="standfirst" data-why></p>
+            <ul class="meta">
+              <li>25 min</li>
+              <li>Standard harness</li>
+              <li class="status" data-bind="status"></li>
+            </ul>
+          </div>
+        </div>
+      </header>
+      <div class="colophon">
+        <span data-freshness></span>
+        <button class="link-btn no-print" type="button" data-print>Print summary</button>
+        <details>
+          <summary>About the standard harness</summary>
+          <p data-harness></p>
+        </details>
+      </div>
+
+      <section class="sec" id="concept">
+        <h2>In plain words</h2>
+        <div class="prose" data-slot="concept"></div>
+        <div data-slot="goodToKnow"></div>
+        <aside class="margin" aria-label="Terms used in this section">
+          <h3>Terms in this section</h3>
+          <dl data-terms></dl>
+        </aside>
+      </section>
+
+      <section class="sec" id="diagram">
+        <h2>Diagram</h2>
+        <div data-slot="diagram"></div>
+      </section>
+
+      <section class="sec" id="build">
+        <h2>Build it</h2>
+        <div data-slot="steps"></div>
+        <aside class="margin" id="tips">
+          <div class="tally">
+            <p><strong data-bind="steps-count"></strong> steps done</p>
+            <div data-slot="stepsProgress"></div>
+          </div>
+          <h3>Tips</h3>
+          <div data-slot="tips"></div>
+        </aside>
+      </section>
+
+      <div class="band">
+        <section class="sec" id="try-it">
+          <h2>Try it</h2>
+          <div data-slot="tryIt"></div>
+        </section>
+      </div>
+
+      <section class="sec" id="quiz">
+        <h2 tabindex="-1">Knowledge check</h2>
+        <div data-quiz-host></div>
+      </section>
+
+      <section class="sec" id="notes">
+        <h2>My notes</h2>
+        <div data-slot="notes"></div>
+      </section>
+
+      <section class="sec" id="go-deeper">
+        <h2>Go deeper</h2>
+        <div data-slot="goDeeper"></div>
+      </section>
+
+      <div class="close no-print">
+        <div class="close-in">
+          <div>
+            <h2>Finish this module</h2>
+            <div data-slot="completeBar"></div>
+          </div>
+          <nav class="onward" aria-label="Module navigation">
+            <a href="#" data-stub data-prev></a>
+            <a href="#" data-stub data-final></a>
+          </nav>
+        </div>
+      </div>
+      <p class="foot no-print">Built by CDO · <a href="#" data-stub>Help and support</a></p>
+    </main>
+
+    <dialog class="dlg sheet" data-contents aria-labelledby="contents-title">
+      <div class="sheet-head">
+        <h2 id="contents-title">Contents</h2>
+        <form method="dialog"><button class="icon-btn" aria-label="Close contents" data-close-ico></button></form>
+      </div>
+      <div class="tally">
+        <span data-bind="course-count"></span> modules complete
+        <div class="meter"><span data-bind="course-bar"></span></div>
+      </div>
+      <ol class="toc" data-toc></ol>
+      <div class="sheet-links">
+        <a href="#" data-stub>Final assessment</a>
+        <a href="#" data-stub>My certificate</a>
+        <a href="#" data-stub>Progress</a>
+        <a href="#" data-stub>Glossary</a>
+        <a href="#" data-stub>Cheat sheet</a>
+        <a href="#" data-stub>Resources</a>
+        <a href="#" data-stub>Help and support</a>
+        <a href="#" data-stub>Home</a>
+      </div>
+    </dialog>
+
+    <script src="shared/module10.js"></script>
+    <script>
+      const { M, TERMS, icon } = M10
+      document.querySelector('[data-open-search]').innerHTML =
+        `${icon('search')}<span class="btn-text">Search</span>`
+      document.querySelector('[data-close-ico]').innerHTML = icon('close')
+      document.querySelector('[data-why]').textContent = M.why
+      document.querySelector('[data-freshness]').textContent = M.freshness
+      document.querySelector('[data-harness]').innerHTML = M10.harnessNote()
+      document.querySelector('[data-prev]').innerHTML =
+        `<span>Previous: Channels &amp; publishing</span>${icon('left')}`
+      document.querySelector('[data-final]').innerHTML =
+        `<span>Take the final assessment</span>${icon('right')}`
+      document.querySelectorAll('[data-slot]').forEach((el) => (el.innerHTML = M10[el.dataset.slot]()))
+
+      // Definitions sit in the margin, so nothing has to be clicked to read them.
+      document.querySelector('[data-terms]').innerHTML = Object.values(TERMS)
+        .map((t) => `<div><dt>${t.term}</dt><dd>${t.def}</dd></div>`)
+        .join('')
+
+      document.querySelector('[data-rail]').innerHTML = M.sections
+        .map(
+          ([id, label]) =>
+            `<li><a href="#${id}" data-spy="${id}" data-done="${id}">${icon('check')}${label}<span class="sr-only done-sr"></span></a></li>`,
+        )
+        .join('')
+
+      document.querySelector('[data-toc]').innerHTML = M.modules
+        .map(([title, time], i) => {
+          const current = i === 9
+          return `<li><a href="${current ? '#top' : '#'}" ${current ? 'aria-current="page" data-toc-here' : 'data-stub'}>
+            <span class="n">${i + 1}</span><span class="t">${title}</span>
+            <span class="s">${current ? '<span data-bind="status"></span>' : 'Complete'} · ${time}</span></a></li>`
+        })
+        .join('')
+
+      M10.init('b-editorial')
+
+      const contents = document.querySelector('[data-contents]')
+      document.querySelector('[data-open-contents]').addEventListener('click', () => contents.showModal())
+      contents.addEventListener('click', (e) => {
+        if (e.target === contents || e.target.closest('[data-toc-here]')) contents.close()
+      })
+
+      const bar = document.querySelector('[data-read-progress]')
+      const onScroll = () => {
+        const max = document.documentElement.scrollHeight - innerHeight
+        bar.style.scale = `${max > 0 ? Math.min(1, scrollY / max) : 0} 1`
+      }
+      addEventListener('scroll', onScroll, { passive: true })
+      onScroll()
+
+      const spy = new IntersectionObserver(
+        (entries) =>
+          entries.forEach((en) => {
+            if (!en.isIntersecting) return
+            document.querySelectorAll('[data-spy]').forEach((a) => {
+              const here = a.dataset.spy === en.target.id
+              a.classList.toggle('is-here', here)
+              if (here) a.scrollIntoView({ block: 'nearest', inline: 'nearest' })
+            })
+          }),
+        { rootMargin: '-25% 0px -65% 0px' },
+      )
+      M.sections.forEach(([id]) => spy.observe(document.getElementById(id)))
+    </script>
+  </body>
+</html>
