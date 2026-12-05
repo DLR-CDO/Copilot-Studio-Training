@@ -108,7 +108,7 @@ export function ModulePage() {
     return (
       <div className="mx-auto max-w-xl py-16 text-center">
         <h1 className="font-display text-2xl font-bold">Module not found</h1>
-        <Link to="/" className="mt-4 inline-block text-violet underline">
+        <Link to="/" className="mt-4 inline-block text-accent underline">
           Back home
         </Link>
       </div>
@@ -161,7 +161,7 @@ export function ModulePage() {
                 status === 'complete'
                   ? 'font-semibold text-teal-text'
                   : status === 'in-progress'
-                    ? 'font-semibold text-violet-text'
+                    ? 'font-semibold text-accent-text'
                     : ''
               }
             >
@@ -177,7 +177,7 @@ export function ModulePage() {
             <button
               type="button"
               onClick={() => window.print()}
-              className="py-1 text-violet-text underline underline-offset-2 print:hidden"
+              className="py-1 text-accent-text underline underline-offset-2 print:hidden"
             >
               Print summary
             </button>

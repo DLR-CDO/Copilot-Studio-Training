@@ -281,7 +281,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
           ) : null}
           <a
             href={session.logoutUrl}
-            className="mt-4 inline-flex rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white"
+            className="mt-4 inline-flex rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white"
           >
             Sign out and use your work account
           </a>
@@ -304,7 +304,7 @@ export function LearnerProvider({ children }: { children: ReactNode }) {
             <button
               type="button"
               onClick={() => window.location.reload()}
-              className="mt-4 rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white"
+              className="mt-4 rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white"
             >
               Try again
             </button>

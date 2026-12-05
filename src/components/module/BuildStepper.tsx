@@ -56,7 +56,7 @@ export function BuildStepper({
             type="button"
             aria-pressed={showAll}
             onClick={() => setShowAll((v) => !v)}
-            className="rounded py-1 text-[15px] text-violet-text underline underline-offset-4 print:hidden"
+            className="rounded py-1 text-[15px] text-accent-text underline underline-offset-4 print:hidden"
           >
             {showAll ? 'Fold finished steps' : 'Show all steps in full'}
           </button>
@@ -95,7 +95,7 @@ export function BuildStepper({
               data-current-step={isCurrent ? 'true' : undefined}
               className={
                 isCurrent
-                  ? 'my-3 scroll-mt-24 rounded-block border border-violet bg-paper px-4 py-5 sm:-mx-5 sm:px-5 sm:py-6'
+                  ? 'my-3 scroll-mt-24 rounded-block border border-accent bg-paper px-4 py-5 sm:-mx-5 sm:px-5 sm:py-6'
                   : `border-b border-line ${folded ? 'py-3' : 'py-5'}`
               }
             >
@@ -108,7 +108,7 @@ export function BuildStepper({
                     isChecked
                       ? 'bg-teal text-white'
                       : isCurrent
-                        ? 'bg-violet text-on-violet'
+                        ? 'bg-accent text-on-accent'
                         : 'bg-ink text-paper'
                   }`}
                   aria-hidden="true"
@@ -154,7 +154,7 @@ export function BuildStepper({
                     <button
                       type="button"
                       onClick={() => finishStep(index)}
-                      className="inline-flex min-h-11 items-center gap-2 rounded-block bg-violet px-5 text-[15px] font-semibold text-on-violet hover:bg-violet-text print:hidden"
+                      className="inline-flex min-h-11 items-center gap-2 rounded-block bg-accent px-5 text-[15px] font-semibold text-on-accent hover:bg-accent-text print:hidden"
                     >
                       {steps.slice(index + 1).some((s) => !checked[s.id])
                         ? 'Done, next step'

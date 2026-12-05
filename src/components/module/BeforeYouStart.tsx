@@ -34,7 +34,7 @@ export function BeforeYouStart({ defaultOpen = false, className = '' }: BeforeYo
         href="https://learn.microsoft.com/en-us/microsoft-copilot-studio/requirements-licensing"
         target="_blank"
         rel="noreferrer"
-        className="mt-3 inline-block text-[15px] text-violet-text underline underline-offset-2"
+        className="mt-3 inline-block text-[15px] text-accent-text underline underline-offset-2"
       >
         Copilot Studio licensing on Microsoft Learn
       </a>

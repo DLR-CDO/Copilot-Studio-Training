@@ -5,7 +5,7 @@ export function SignedOutPage() {
       <h1 className="mt-1 font-display text-3xl font-bold">You&rsquo;re signed out</h1>
       <a
         href="/"
-        className="mt-6 inline-flex rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white"
+        className="mt-6 inline-flex rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white"
       >
         Sign in again
       </a>

@@ -23,8 +23,8 @@ const TOKEN_COORDS: Record<Exclude<TokenPosition, 'hidden'>, { x: number; y: num
 
 const DEFAULT_MESSAGE = 'Publish to send this draft to the demo website first.'
 
-const LIT_FILL = '#EEEBFA'
-const LIT_STROKE = '#6B5BD2'
+const LIT_FILL = '#E9E6FF'
+const LIT_STROKE = '#1F00FF'
 
 /** Static diagram extracted from copilot-studio-training-guide.html (fig 10). */
 export function Fig10PublishPath() {
@@ -105,7 +105,7 @@ export function Fig10PublishPath() {
             height="58"
             rx="12"
             fill={lit === 'draft' ? LIT_FILL : '#fff'}
-            stroke={lit === 'draft' ? LIT_STROKE : '#1E2447'}
+            stroke={lit === 'draft' ? LIT_STROKE : '#111111'}
             strokeWidth={lit === 'draft' ? 3 : 2}
             strokeDasharray="6 4"
             style={boxTransition}
@@ -131,7 +131,7 @@ export function Fig10PublishPath() {
               width="130"
               height="58"
               rx="29"
-              fill="#6B5BD2"
+              fill="#1F00FF"
               stroke={lit === 'publish' ? '#F2B33D' : 'none'}
               strokeWidth={lit === 'publish' ? 4 : 0}
               style={boxTransition}
@@ -236,14 +236,14 @@ export function Fig10PublishPath() {
             </WrapText>
           </g>
 
-          <path d="M180 104 L242 104" stroke="#1E2447" strokeWidth="2" />
-          <path d="M236 98 L246 104 L236 110" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M380 90 C 415 75 425 45 452 36" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M380 104 L452 108" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M180 104 L242 104" stroke="#111111" strokeWidth="2" />
+          <path d="M236 98 L246 104 L236 110" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M380 90 C 415 75 425 45 452 36" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M380 104 L452 108" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             d="M380 118 C 415 133 425 175 452 184"
             fill="none"
-            stroke="#1E2447"
+            stroke="#111111"
             strokeWidth="2"
           />
 
@@ -252,7 +252,7 @@ export function Fig10PublishPath() {
               className="diagram-token"
               style={{ transform: `translate(${tokenCoords.x}px, ${tokenCoords.y}px)` }}
             >
-              <circle r="7" fill="#F2B33D" stroke="#1E2447" strokeWidth="1.5" />
+              <circle r="7" fill="#F2B33D" stroke="#111111" strokeWidth="1.5" />
             </g>
           ) : null}
         </svg>

@@ -90,8 +90,8 @@ export function Fig3KnowledgeGrounding() {
             width="130"
             height="58"
             rx="12"
-            fill="#6B5BD2"
-            stroke={agentLit ? '#1E2447' : 'none'}
+            fill="#1F00FF"
+            stroke={agentLit ? '#111111' : 'none'}
             strokeWidth={agentLit ? 3 : 0}
             style={{ transition: 'stroke-width 300ms ease' }}
           />
@@ -105,7 +105,7 @@ export function Fig3KnowledgeGrounding() {
             height="78"
             rx="12"
             fill="#fff"
-            stroke={answerLit ? '#6B5BD2' : '#1E2447'}
+            stroke={answerLit ? '#1F00FF' : '#111111'}
             strokeWidth={answerLit ? 3 : 2}
             style={{ transition: 'stroke 300ms ease, stroke-width 300ms ease' }}
           />
@@ -118,16 +118,16 @@ export function Fig3KnowledgeGrounding() {
           <text x="530" y="127" textAnchor="middle" className="stm">
             with a citation [1]
           </text>
-          <path d="M180 41 C 225 41 225 95 260 98" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M180 105 L260 105" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M180 41 C 225 41 225 95 260 98" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M180 105 L260 105" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             d="M180 169 C 225 169 225 115 260 112"
             fill="none"
-            stroke="#1E2447"
+            stroke="#111111"
             strokeWidth="2"
           />
-          <path d="M390 105 L442 105" stroke="#1E2447" strokeWidth="2" />
-          <path d="M436 99 L446 105 L436 111" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M390 105 L442 105" stroke="#111111" strokeWidth="2" />
+          <path d="M436 99 L446 105 L436 111" fill="none" stroke="#111111" strokeWidth="2" />
 
           {visibleBalls.map((index) => {
             const p = ballPosition(index)
@@ -142,7 +142,7 @@ export function Fig3KnowledgeGrounding() {
                     : `transform ${TRAVEL_MS}ms ease-in-out`,
                 }}
               >
-                <circle r="9" fill="#F2B33D" fillOpacity="0.55" stroke="#1E2447" strokeWidth="1" />
+                <circle r="9" fill="#F2B33D" fillOpacity="0.55" stroke="#111111" strokeWidth="1" />
               </g>
             )
           })}
@@ -157,7 +157,7 @@ export function Fig3KnowledgeGrounding() {
           className={`rounded-pill px-5 py-2 font-display text-sm font-semibold ${
             playing
               ? 'cursor-not-allowed bg-line text-muted'
-              : 'bg-violet text-white hover:opacity-90'
+              : 'bg-accent text-white hover:opacity-90'
           }`}
         >
           {playing ? 'Playing…' : step === 4 ? 'Replay' : 'Play'}

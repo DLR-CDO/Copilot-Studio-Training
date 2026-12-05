@@ -98,7 +98,7 @@ export function Fig2Environments() {
                     height={env.box.height}
                     rx="12"
                     fill={isLit ? '#0E8C86' : '#fff'}
-                    stroke={isLit ? '#0E8C86' : '#1E2447'}
+                    stroke={isLit ? '#0E8C86' : '#111111'}
                     strokeWidth={isLit ? 3 : 2}
                     style={{ transition: 'fill 300ms ease, stroke 300ms ease' }}
                   />
@@ -125,10 +125,10 @@ export function Fig2Environments() {
             )
           })}
 
-          <path d="M190 88 L232 88" stroke="#1E2447" strokeWidth="2" fill="none" />
-          <path d="M226 82 L236 88 L226 94" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M400 88 L442 88" stroke="#1E2447" strokeWidth="2" fill="none" />
-          <path d="M436 82 L446 88 L436 94" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M190 88 L232 88" stroke="#111111" strokeWidth="2" fill="none" />
+          <path d="M226 82 L236 88 L226 94" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M400 88 L442 88" stroke="#111111" strokeWidth="2" fill="none" />
+          <path d="M436 82 L446 88 L436 94" fill="none" stroke="#111111" strokeWidth="2" />
           <text x="110" y="35" textAnchor="middle" className="stm">
             ← start every project here
           </text>
@@ -149,7 +149,7 @@ export function Fig2Environments() {
                 <button
                   type="button"
                   onClick={() => setSelected(null)}
-                  className="rounded-pill border border-line bg-card px-4 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-violet"
+                  className="rounded-pill border border-line bg-card px-4 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-accent"
                 >
                   Resume animation
                 </button>

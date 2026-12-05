@@ -95,7 +95,7 @@ export function Fig8EvaluationLoop() {
                   height={stage.box.height}
                   rx="10"
                   fill={isActive ? '#F2B33D' : '#fff'}
-                  stroke={isActive ? '#6B5BD2' : '#0E8C86'}
+                  stroke={isActive ? '#1F00FF' : '#0E8C86'}
                   strokeWidth={isActive ? 4 : 2}
                   style={{
                     transition: 'fill 300ms ease, stroke 300ms ease, stroke-width 300ms ease',
@@ -113,24 +113,24 @@ export function Fig8EvaluationLoop() {
             )
           })}
 
-          <path d="M395 45 C 490 55 520 65 535 82" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M528 76 L537 84 L525 87" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M395 45 C 490 55 520 65 535 82" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M528 76 L537 84 L525 87" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             d="M535 136 C 520 158 440 175 400 182"
             fill="none"
-            stroke="#1E2447"
+            stroke="#111111"
             strokeWidth="2"
           />
-          <path d="M407 176 L397 183 L408 188" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M407 176 L397 183 L408 188" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             d="M245 185 C 150 175 120 160 105 142"
             fill="none"
-            stroke="#1E2447"
+            stroke="#111111"
             strokeWidth="2"
           />
-          <path d="M112 149 L103 140 L115 138" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M105 90 C 120 62 200 48 240 41" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M233 47 L243 40 L232 35" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M112 149 L103 140 L115 138" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M105 90 C 120 62 200 48 240 41" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M233 47 L243 40 L232 35" fill="none" stroke="#111111" strokeWidth="2" />
         </svg>
       </div>
 
@@ -138,7 +138,7 @@ export function Fig8EvaluationLoop() {
         <button
           type="button"
           onClick={handleToggle}
-          className="rounded-pill border border-line bg-card px-4 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-violet"
+          className="rounded-pill border border-line bg-card px-4 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-accent"
         >
           {prefersReducedMotion ? 'Next stage' : paused ? 'Resume' : 'Pause'}
         </button>
@@ -147,7 +147,7 @@ export function Fig8EvaluationLoop() {
           role="status"
           aria-live="polite"
         >
-          <strong className="text-violet">{active.label}:</strong> {active.description}
+          <strong className="text-accent">{active.label}:</strong> {active.description}
         </div>
       </div>
 

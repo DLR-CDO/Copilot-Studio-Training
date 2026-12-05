@@ -23,7 +23,7 @@ const STATUS_LABELS: Record<AdminLearnerStatus, string> = {
 
 const STATUS_STYLES: Record<AdminLearnerStatus, string> = {
   'not-started': 'border-line text-muted',
-  'in-progress': 'border-violet text-violet',
+  'in-progress': 'border-accent text-accent',
   'ready-for-final': 'border-teal text-teal',
   certified: 'border-teal bg-teal-soft text-teal',
   expired: 'border-red text-red',
@@ -153,8 +153,8 @@ function AdminDashboard() {
             aria-pressed={filter === f}
             className={`rounded-card border px-4 py-2 text-left ${
               filter === f
-                ? 'border-violet bg-violet-soft'
-                : 'border-line bg-card hover:border-violet'
+                ? 'border-accent bg-accent-soft'
+                : 'border-line bg-card hover:border-accent'
             }`}
           >
             <span className="block font-display text-xl font-bold">{counts[f]}</span>
@@ -182,7 +182,7 @@ function AdminDashboard() {
             setLoading(true)
             setRefreshKey((k) => k + 1)
           }}
-          className="rounded-pill border border-line px-4 py-2 font-mono text-xs uppercase tracking-wide hover:border-violet"
+          className="rounded-pill border border-line px-4 py-2 font-mono text-xs uppercase tracking-wide hover:border-accent"
         >
           {loading ? 'Loading…' : 'Refresh'}
         </button>
@@ -248,11 +248,11 @@ function AdminDashboard() {
 
       <p className="mt-8 text-sm text-muted">
         Need a file?{' '}
-        <a href={ADMIN_LEARNERS_CSV_URL} download className="text-violet underline">
+        <a href={ADMIN_LEARNERS_CSV_URL} download className="text-accent underline">
           Export learner progress
         </a>{' '}
         ·{' '}
-        <a href={ADMIN_CSV_URL} download className="text-violet underline">
+        <a href={ADMIN_CSV_URL} download className="text-accent underline">
           Export certificates
         </a>
         . Exports contain names and emails; store them securely.
@@ -279,7 +279,7 @@ function LearnerRow({ row, open, onToggle }: LearnerRowProps) {
             onClick={onToggle}
             aria-expanded={open}
             aria-controls={detailsId}
-            className="text-left hover:text-violet"
+            className="text-left hover:text-accent"
           >
             <span className="block font-semibold">
               <span aria-hidden="true">{open ? '▾ ' : '▸ '}</span>
@@ -423,7 +423,7 @@ function AdminsSection({ currentEmail }: { currentEmail: string }) {
         <button
           type="submit"
           disabled={busy}
-          className="rounded-pill bg-violet px-5 py-2 font-mono text-xs uppercase tracking-wide text-white disabled:opacity-60"
+          className="rounded-pill bg-accent px-5 py-2 font-mono text-xs uppercase tracking-wide text-white disabled:opacity-60"
         >
           Add admin
         </button>

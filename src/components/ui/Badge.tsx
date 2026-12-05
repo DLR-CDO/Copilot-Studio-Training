@@ -1,4 +1,4 @@
-export type BadgeColor = 'violet' | 'teal' | 'sun'
+export type BadgeColor = 'accent' | 'teal' | 'sun'
 
 interface BadgeProps {
   color?: BadgeColor
@@ -9,10 +9,10 @@ interface BadgeProps {
 }
 
 const COLOR_TOKENS: Record<BadgeColor, { ring: string; fill: string; text: string }> = {
-  violet: {
-    ring: 'var(--color-violet)',
-    fill: 'var(--color-violet-soft)',
-    text: 'var(--color-violet)',
+  accent: {
+    ring: 'var(--color-accent)',
+    fill: 'var(--color-accent-soft)',
+    text: 'var(--color-accent)',
   },
   teal: { ring: 'var(--color-teal)', fill: 'var(--color-teal-soft)', text: 'var(--color-teal)' },
   sun: { ring: 'var(--color-sun)', fill: 'var(--color-sun-soft)', text: '#7a5a13' },
@@ -36,7 +36,7 @@ function scallopPoints(): string {
 const SCALLOP = scallopPoints()
 
 /** A simple scalloped seal, used to celebrate a completed module. No external assets. */
-export function Badge({ color = 'violet', size = 56, label, title, className = '' }: BadgeProps) {
+export function Badge({ color = 'accent', size = 56, label, title, className = '' }: BadgeProps) {
   const tokens = COLOR_TOKENS[color]
 
   return (

@@ -34,7 +34,7 @@ export function AppShell() {
     <div className="min-h-screen bg-paper">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-violet focus:px-4 focus:py-2 focus:text-on-violet"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-accent focus:px-4 focus:py-2 focus:text-on-accent"
       >
         Skip to content
       </a>
@@ -82,7 +82,7 @@ export function AppShell() {
 
           <footer className="mx-auto mt-12 max-w-[720px] text-sm text-muted print:hidden">
             Built by {BUILT_BY} ·{' '}
-            <Link to="/help" className="text-violet-text underline underline-offset-2">
+            <Link to="/help" className="text-accent-text underline underline-offset-2">
               Help and support
             </Link>
           </footer>
@@ -107,7 +107,7 @@ export function AppShell() {
             <label className="mt-4 flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
-                className="mt-1 size-4 accent-violet"
+                className="mt-1 size-4 accent-accent"
                 checked={state.freeRoam}
                 onChange={(e) => setFreeRoam(e.target.checked)}
               />
@@ -122,7 +122,7 @@ export function AppShell() {
             <label className="mt-4 flex cursor-pointer items-start gap-3">
               <input
                 type="checkbox"
-                className="mt-1 size-4 accent-violet"
+                className="mt-1 size-4 accent-accent"
                 checked={state.theme === 'dark'}
                 onChange={(e) => setTheme(e.target.checked ? 'dark' : 'light')}
               />
@@ -137,14 +137,14 @@ export function AppShell() {
             {user ? (
               <p className="mt-4 text-sm text-muted">
                 Signed in as {user.email}.{' '}
-                <a href={user.logoutUrl} className="text-violet underline">
+                <a href={user.logoutUrl} className="text-accent underline">
                   Sign out
                 </a>
               </p>
             ) : null}
             <button
               type="button"
-              className="mt-6 rounded-pill border border-line px-4 py-2 text-sm hover:border-violet"
+              className="mt-6 rounded-pill border border-line px-4 py-2 text-sm hover:border-accent"
               onClick={() => setSettingsOpen(false)}
             >
               Close

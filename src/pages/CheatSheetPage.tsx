@@ -17,7 +17,7 @@ function CheckList({ section, items }: { section: string; items: string[] }) {
               type="checkbox"
               checked={state.cheatSheet?.[key] === true}
               onChange={(e) => setCheatSheetCheck(key, e.target.checked)}
-              className="mt-0.5 size-3.5 shrink-0 accent-violet"
+              className="mt-0.5 size-3.5 shrink-0 accent-accent"
             />
             <label htmlFor={id}>{item}</label>
           </li>
@@ -44,7 +44,7 @@ export function CheatSheetPage() {
         <button
           type="button"
           onClick={() => window.print()}
-          className="shrink-0 rounded-pill border border-line px-4 py-2 font-mono text-xs uppercase tracking-wide hover:border-violet"
+          className="shrink-0 rounded-pill border border-line px-4 py-2 font-mono text-xs uppercase tracking-wide hover:border-accent"
         >
           Print cheat sheet
         </button>
@@ -56,7 +56,7 @@ export function CheatSheetPage() {
 
       <div className="mt-8 grid gap-5 sm:grid-cols-2 print:mt-0 print:grid-cols-2 print:gap-3">
         <section className="rounded-card border border-line bg-card p-5 print:break-inside-avoid print:border-ink print:p-3">
-          <h2 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-violet">
+          <h2 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-accent">
             House rules
           </h2>
           <ul className="mt-3 space-y-3 print:space-y-1.5">
@@ -91,7 +91,7 @@ export function CheatSheetPage() {
 
         {weeklyReview ? (
           <section className="rounded-card border border-line bg-card p-5 print:break-inside-avoid print:border-ink print:p-3">
-            <h2 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-violet">
+            <h2 className="font-display text-sm font-bold uppercase tracking-[0.06em] text-accent">
               Weekly review ritual
             </h2>
             <CheckList section="weeklyReview" items={weeklyReview.checklist} />

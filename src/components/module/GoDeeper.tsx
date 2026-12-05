@@ -18,7 +18,7 @@ export function GoDeeper({ links }: GoDeeperProps) {
               href={link.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-baseline justify-between gap-4 border-t border-line py-3 hover:text-violet-text"
+              className="flex items-baseline justify-between gap-4 border-t border-line py-3 hover:text-accent-text"
             >
               <span>
                 {link.label}

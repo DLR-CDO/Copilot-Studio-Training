@@ -59,7 +59,7 @@ function KeywordChip({ text, termId }: { text: string; termId?: string }) {
         <span
           id={panelId}
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-72 max-w-[80vw] rounded-block border border-line bg-card p-4 text-left text-sm font-normal leading-normal text-ink shadow-[0_12px_28px_-8px_rgb(18_22_43/0.35)]"
+          className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-72 max-w-[80vw] rounded-block border border-line bg-card p-4 text-left text-sm font-normal leading-normal text-ink shadow-[0_12px_28px_-8px_rgb(0_0_0/0.35)]"
         >
           <span className="block font-semibold">{term.term}</span>
           <span className="mt-1 block text-ink-soft">{term.definition}</span>

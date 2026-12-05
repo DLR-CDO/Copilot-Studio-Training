@@ -59,7 +59,7 @@ export function ProgressPage() {
               <div>
                 <Link
                   to={`/module/${mod.id}`}
-                  className="font-display font-semibold hover:text-violet"
+                  className="font-display font-semibold hover:text-accent"
                 >
                   {String(mod.id).padStart(2, '0')} · {mod.title}
                 </Link>
@@ -73,7 +73,7 @@ export function ProgressPage() {
                 </p>
                 <Link
                   to={`/module/${mod.id}#quiz`}
-                  className="rounded-pill border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-muted hover:border-violet hover:text-violet"
+                  className="rounded-pill border border-line px-3 py-1 font-mono text-[11px] uppercase tracking-wide text-muted hover:border-accent hover:text-accent"
                 >
                   Retake quiz
                 </Link>
@@ -84,7 +84,7 @@ export function ProgressPage() {
         {serverStatus ? (
           <li className="flex flex-wrap items-center justify-between gap-2 rounded-inner border border-line bg-card px-4 py-3">
             <div>
-              <Link to="/assessment" className="font-display font-semibold hover:text-violet">
+              <Link to="/assessment" className="font-display font-semibold hover:text-accent">
                 {FINAL_ASSESSMENT.title}
               </Link>
               <p className="font-mono text-xs text-muted">

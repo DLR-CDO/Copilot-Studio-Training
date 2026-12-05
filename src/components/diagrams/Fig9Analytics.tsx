@@ -61,7 +61,7 @@ export function Fig9Analytics() {
             )
           })}
 
-          <line x1="40" y1="180" x2="430" y2="180" stroke="#1E2447" strokeWidth="2" />
+          <line x1="40" y1="180" x2="430" y2="180" stroke="#111111" strokeWidth="2" />
           <text x="235" y="202" textAnchor="middle" className="stm">
             sessions per week
           </text>
