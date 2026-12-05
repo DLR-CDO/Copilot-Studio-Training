@@ -33,7 +33,7 @@ export function HomePage() {
         <h1 className="font-display text-[clamp(34px,5.5vw,54px)] font-extrabold leading-[1.05] tracking-[-0.02em]">
           {courseMeta.titleParts.map((part, i) =>
             part.accent ? (
-              <span key={i} className="text-violet">
+              <span key={i} className="text-accent">
                 {part.text}
               </span>
             ) : (
@@ -49,7 +49,7 @@ export function HomePage() {
           <span className="rounded-pill border-[1.5px] border-teal bg-card px-3 py-1.5 font-mono text-xs text-teal">
             About {Math.round(totalMinutes(modules) / 60)} hours in total
           </span>
-          <span className="rounded-pill border-[1.5px] border-violet bg-card px-3 py-1.5 font-mono text-xs text-violet">
+          <span className="rounded-pill border-[1.5px] border-accent bg-card px-3 py-1.5 font-mono text-xs text-accent">
             1 agent, built by you
           </span>
         </div>
@@ -81,7 +81,7 @@ export function HomePage() {
             </p>
             <Link
               to={`/module/${resumeId}`}
-              className="mt-3 inline-flex rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90"
+              className="mt-3 inline-flex rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90"
             >
               Resume Module {resumeId}
             </Link>
@@ -102,7 +102,7 @@ export function HomePage() {
               <Link
                 key={mod.id}
                 to={`/module/${mod.id}`}
-                className="rounded-inner border-[1.5px] border-line bg-card p-3 transition-colors hover:border-violet"
+                className="rounded-inner border-[1.5px] border-line bg-card p-3 transition-colors hover:border-accent"
               >
                 <div className="font-mono text-[11px] text-teal">
                   {String(mod.id).padStart(2, '0')}

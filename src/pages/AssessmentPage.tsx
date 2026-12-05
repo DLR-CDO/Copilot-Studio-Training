@@ -48,7 +48,7 @@ export function AssessmentPage() {
           <Callout variant="why" title={`Passed with ${assessment.bestPercent}%`}>
             <p>
               Well done. Your certificate is ready on the{' '}
-              <Link to="/certificate" className="font-semibold text-violet underline">
+              <Link to="/certificate" className="font-semibold text-accent underline">
                 My Certificate
               </Link>{' '}
               page. You can retake the assessment for practice; your best score is kept.
@@ -71,7 +71,7 @@ export function AssessmentPage() {
               <li key={mod.id}>
                 <Link
                   to={`/module/${mod.id}#quiz`}
-                  className="block rounded-inner border border-line bg-card px-4 py-3 font-display font-semibold hover:border-violet hover:text-violet"
+                  className="block rounded-inner border border-line bg-card px-4 py-3 font-display font-semibold hover:border-accent hover:text-accent"
                 >
                   {String(mod.id).padStart(2, '0')} · {mod.title}
                 </Link>

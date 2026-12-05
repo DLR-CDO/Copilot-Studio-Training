@@ -6,11 +6,11 @@ interface ModuleBadgeProps {
   size?: number
 }
 
-const COLOR_CYCLE: BadgeColor[] = ['violet', 'teal', 'sun']
+const COLOR_CYCLE: BadgeColor[] = ['accent', 'teal', 'sun']
 
 /** Module completion badge: a colored seal with the module number, labeled with its badge name. */
 export function ModuleBadge({ moduleId, badgeName, size = 64 }: ModuleBadgeProps) {
-  const color = COLOR_CYCLE[(moduleId - 1) % COLOR_CYCLE.length] ?? 'violet'
+  const color = COLOR_CYCLE[(moduleId - 1) % COLOR_CYCLE.length] ?? 'accent'
 
   return (
     <div className="flex w-20 flex-col items-center gap-1.5 text-center print:break-inside-avoid">

@@ -73,7 +73,7 @@ export function SaveLinkDialog({ onClose }: { onClose: () => void }) {
           ref={doneRef}
           type="button"
           onClick={done}
-          className="mt-3 h-11 w-full rounded-block bg-violet font-semibold text-on-violet hover:bg-violet-text"
+          className="mt-3 h-11 w-full rounded-block bg-accent font-semibold text-on-accent hover:bg-accent-text"
         >
           I&apos;ve saved it
         </button>

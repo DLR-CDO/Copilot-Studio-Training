@@ -96,10 +96,10 @@ export function Fig7ModelTriangle() {
           <path
             d={`M${REASONING_VERTEX.x} ${REASONING_VERTEX.y} L${COST_VERTEX.x} ${COST_VERTEX.y} L${SPEED_VERTEX.x} ${SPEED_VERTEX.y} Z`}
             fill="none"
-            stroke="#1E2447"
+            stroke="#111111"
             strokeWidth="2"
           />
-          <circle cx={REASONING_VERTEX.x} cy={REASONING_VERTEX.y} r="7" fill="#6B5BD2" />
+          <circle cx={REASONING_VERTEX.x} cy={REASONING_VERTEX.y} r="7" fill="#1F00FF" />
           <text
             x={REASONING_VERTEX.x}
             y={REASONING_VERTEX.y - 12}
@@ -134,7 +134,7 @@ export function Fig7ModelTriangle() {
             cx={position.x}
             cy={position.y}
             r={dragging ? 8 : 6}
-            fill="#1E2447"
+            fill="#111111"
             stroke="#fff"
             strokeWidth="1.5"
             tabIndex={0}
@@ -152,7 +152,7 @@ export function Fig7ModelTriangle() {
       </div>
 
       <div className="mx-auto mt-3 max-w-sm space-y-2">
-        <TradeoffBar label="Reasoning" value={reasoningPct} color="#6B5BD2" />
+        <TradeoffBar label="Reasoning" value={reasoningPct} color="#1F00FF" />
         <TradeoffBar label="Speed" value={speedPct} color="#0E8C86" />
         <TradeoffBar label="Cost" value={costPct} color="#F2B33D" />
         <p className="pt-1 text-sm text-ink" role="status" aria-live="polite">

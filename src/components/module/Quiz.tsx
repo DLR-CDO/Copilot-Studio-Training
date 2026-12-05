@@ -93,7 +93,7 @@ export function Quiz({
           <button
             type="button"
             onClick={() => void begin()}
-            className="min-h-11 rounded-block bg-violet px-5 text-[15px] font-semibold text-on-violet hover:bg-violet-text"
+            className="min-h-11 rounded-block bg-accent px-5 text-[15px] font-semibold text-on-accent hover:bg-accent-text"
           >
             {attempts > 0 ? 'Take the quiz again' : 'Start the quiz'}
           </button>
@@ -221,7 +221,7 @@ function QuizAttempt({ view, onRetake }: QuizAttemptProps) {
             aria-describedby={allAnswered ? undefined : submitHintId}
             className={`min-h-11 rounded-block px-5 text-[15px] font-semibold ${
               canSubmit
-                ? 'bg-violet text-on-violet hover:bg-violet-text'
+                ? 'bg-accent text-on-accent hover:bg-accent-text'
                 : 'cursor-not-allowed bg-hover text-muted'
             }`}
           >
@@ -326,7 +326,7 @@ function QuizQuestionField({
                 htmlFor={optionId}
                 className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-block border px-3.5 py-3 has-disabled:cursor-default ${
                   selected
-                    ? 'border-violet bg-violet-soft'
+                    ? 'border-accent bg-accent-soft'
                     : 'border-line bg-card hover:border-field'
                 }`}
               >
@@ -335,7 +335,7 @@ function QuizQuestionField({
                   type="radio"
                   name={groupName}
                   value={optionText}
-                  className="mt-0.5 size-5 shrink-0 accent-violet"
+                  className="mt-0.5 size-5 shrink-0 accent-accent"
                   checked={selected}
                   disabled={graded}
                   onChange={() => onChoice(optionIndex)}
@@ -359,7 +359,7 @@ function QuizQuestionField({
                 htmlFor={optionId}
                 className={`flex min-h-12 min-w-28 cursor-pointer items-center gap-3 rounded-block border px-3.5 py-3 has-disabled:cursor-default ${
                   selected
-                    ? 'border-violet bg-violet-soft'
+                    ? 'border-accent bg-accent-soft'
                     : 'border-line bg-card hover:border-field'
                 }`}
               >
@@ -368,7 +368,7 @@ function QuizQuestionField({
                   type="radio"
                   name={groupName}
                   value={optionText}
-                  className="size-5 shrink-0 accent-violet"
+                  className="size-5 shrink-0 accent-accent"
                   checked={selected}
                   disabled={graded}
                   onChange={() => onTruth(value)}
@@ -433,7 +433,7 @@ function QuizQuestionField({
               href={result.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-violet-text underline underline-offset-2"
+              className="text-accent-text underline underline-offset-2"
             >
               Source on Microsoft Learn
             </a>

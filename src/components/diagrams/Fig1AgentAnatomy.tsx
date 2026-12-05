@@ -150,7 +150,7 @@ export function Fig1AgentAnatomy() {
               key={`${part.id}-connector`}
               d={part.connector}
               fill="none"
-              stroke={activePart === part.id ? '#6B5BD2' : '#1E2447'}
+              stroke={activePart === part.id ? '#1F00FF' : '#111111'}
               strokeWidth={activePart === part.id ? 3 : 1.5}
               className={activePart === part.id ? 'diagram-pulse' : undefined}
               style={{ transition: 'stroke 200ms ease, stroke-width 200ms ease' }}
@@ -163,7 +163,7 @@ export function Fig1AgentAnatomy() {
             width={AGENT.width}
             height={AGENT.height}
             rx="14"
-            fill="#6B5BD2"
+            fill="#1F00FF"
             opacity={activePart ? 1 : 0.92}
             style={{ transition: 'opacity 200ms ease' }}
           />
@@ -176,7 +176,7 @@ export function Fig1AgentAnatomy() {
             textAnchor="middle"
             fontFamily="Consolas"
             fontSize="11"
-            fill="#EEEBFA"
+            fill="#E9E6FF"
           >
             answers + acts
           </text>
@@ -205,7 +205,7 @@ export function Fig1AgentAnatomy() {
                   width={BOX_WIDTH}
                   height={BOX_HEIGHT}
                   rx="10"
-                  fill={isActive ? '#EEEBFA' : '#fff'}
+                  fill={isActive ? '#E9E6FF' : '#fff'}
                   stroke="#0E8C86"
                   strokeWidth={isActive ? 3 : 2}
                   style={{ transition: 'fill 200ms ease, stroke-width 200ms ease' }}
@@ -229,7 +229,7 @@ export function Fig1AgentAnatomy() {
       >
         {active ? (
           <span>
-            <strong className="text-violet">{active.title}:</strong> {active.definition}
+            <strong className="text-accent">{active.title}:</strong> {active.definition}
           </span>
         ) : (
           <span className="text-muted">Hover, tap, or focus a part to see what it means.</span>

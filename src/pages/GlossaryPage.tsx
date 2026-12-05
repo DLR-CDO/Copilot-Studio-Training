@@ -55,7 +55,7 @@ export function GlossaryPage() {
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           placeholder="Search terms or definitions…"
-          className="w-full rounded-pill border-[1.5px] border-line bg-card px-4 py-2.5 text-sm outline-none focus:border-violet"
+          className="w-full rounded-pill border-[1.5px] border-line bg-card px-4 py-2.5 text-sm outline-none focus:border-accent"
         />
       </div>
 
@@ -65,7 +65,7 @@ export function GlossaryPage() {
             <a
               key={letter}
               href={`#glossary-${letter}`}
-              className="flex size-7 items-center justify-center rounded-inner border border-line font-mono text-xs text-muted hover:border-violet hover:text-violet"
+              className="flex size-7 items-center justify-center rounded-inner border border-line font-mono text-xs text-muted hover:border-accent hover:text-accent"
             >
               {letter}
             </a>
@@ -79,7 +79,7 @@ export function GlossaryPage() {
         ) : (
           availableLetters.map((letter) => (
             <section key={letter} id={`glossary-${letter}`} className="scroll-mt-28">
-              <h2 className="mb-3 border-b border-line pb-1 font-display text-lg font-bold text-violet">
+              <h2 className="mb-3 border-b border-line pb-1 font-display text-lg font-bold text-accent">
                 {letter}
               </h2>
               <dl className="space-y-3">

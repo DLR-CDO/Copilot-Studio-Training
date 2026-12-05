@@ -49,7 +49,7 @@ export function ScreenshotFigure({ shot }: { shot: Screenshot }) {
           className="block h-auto w-full"
           loading="lazy"
         />
-        <span className="absolute bottom-2 right-2 flex items-center gap-1.5 rounded-md bg-[#1e2447]/85 px-2.5 py-1.5 text-xs text-white group-hover:bg-[#1e2447] print:hidden">
+        <span className="absolute bottom-2 right-2 flex items-center gap-1.5 rounded-md bg-[#111111]/85 px-2.5 py-1.5 text-xs text-white group-hover:bg-[#111111] print:hidden">
           <Icon name="expand" className="size-3.5" />
           View full size
         </span>
@@ -61,7 +61,7 @@ export function ScreenshotFigure({ shot }: { shot: Screenshot }) {
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-[60] flex flex-col bg-[#12162b]/95 p-3 sm:p-6 print:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-black/90 p-3 sm:p-6 print:hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false)
           }}

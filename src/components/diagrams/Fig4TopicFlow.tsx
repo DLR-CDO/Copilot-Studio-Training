@@ -6,7 +6,7 @@ const BRANCH_INFO: Record<Branch, { label: string; caption: string; color: strin
   knowledge: {
     label: 'User picks: Outlook',
     caption: 'Outlook → the condition matches, so the agent sends the Outlook answer.',
-    color: '#6B5BD2',
+    color: '#1F00FF',
   },
   escalate: {
     label: 'User picks: Teams',
@@ -21,7 +21,7 @@ export function Fig4TopicFlow() {
   const titleId = useId()
 
   const commonActive = branch !== null
-  const activeColor = branch ? BRANCH_INFO[branch].color : '#1E2447'
+  const activeColor = branch ? BRANCH_INFO[branch].color : '#111111'
 
   return (
     <figure className="rounded-block border-[1.5px] border-line bg-paper p-[22px] text-center">
@@ -37,7 +37,7 @@ export function Fig4TopicFlow() {
             height="50"
             rx="10"
             fill="#0E8C86"
-            stroke={commonActive ? '#1E2447' : 'none'}
+            stroke={commonActive ? '#111111' : 'none'}
             strokeWidth={commonActive ? 2 : 0}
             style={{ transition: 'stroke-width 200ms ease' }}
           />
@@ -61,7 +61,7 @@ export function Fig4TopicFlow() {
             height="50"
             rx="10"
             fill="#fff"
-            stroke={commonActive ? activeColor : '#1E2447'}
+            stroke={commonActive ? activeColor : '#111111'}
             strokeWidth={commonActive ? 3 : 2}
             style={{ transition: 'stroke 200ms ease, stroke-width 200ms ease' }}
           />
@@ -87,8 +87,8 @@ export function Fig4TopicFlow() {
             width="105"
             height="46"
             rx="10"
-            fill={branch === 'knowledge' ? '#EEEBFA' : '#fff'}
-            stroke={branch === 'knowledge' ? BRANCH_INFO.knowledge.color : '#6B5BD2'}
+            fill={branch === 'knowledge' ? '#E9E6FF' : '#fff'}
+            stroke={branch === 'knowledge' ? BRANCH_INFO.knowledge.color : '#1F00FF'}
             strokeWidth={branch === 'knowledge' ? 3 : 2}
             style={{ transition: 'fill 200ms ease, stroke 200ms ease, stroke-width 200ms ease' }}
           />
@@ -105,7 +105,7 @@ export function Fig4TopicFlow() {
             height="46"
             rx="10"
             fill={branch === 'escalate' ? '#FBEAE8' : '#fff'}
-            stroke={branch === 'escalate' ? BRANCH_INFO.escalate.color : '#6B5BD2'}
+            stroke={branch === 'escalate' ? BRANCH_INFO.escalate.color : '#1F00FF'}
             strokeWidth={branch === 'escalate' ? 3 : 2}
             style={{ transition: 'fill 200ms ease, stroke 200ms ease, stroke-width 200ms ease' }}
           />
@@ -118,23 +118,23 @@ export function Fig4TopicFlow() {
 
           <path
             d="M160 110 L207 110"
-            stroke={commonActive ? activeColor : '#1E2447'}
+            stroke={commonActive ? activeColor : '#111111'}
             strokeWidth={commonActive ? 3 : 2}
             style={{ transition: 'stroke 200ms ease, stroke-width 200ms ease' }}
           />
-          <path d="M201 104 L211 110 L201 116" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M201 104 L211 110 L201 116" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             d="M335 110 L382 110"
-            stroke={commonActive ? activeColor : '#1E2447'}
+            stroke={commonActive ? activeColor : '#111111'}
             strokeWidth={commonActive ? 3 : 2}
             style={{ transition: 'stroke 200ms ease, stroke-width 200ms ease' }}
           />
-          <path d="M376 104 L386 110 L376 116" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M376 104 L386 110 L376 116" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             key={`upper-${branch ?? 'none'}`}
             d="M470 92 C 495 75 495 60 512 58"
             fill="none"
-            stroke={branch === 'knowledge' ? BRANCH_INFO.knowledge.color : '#1E2447'}
+            stroke={branch === 'knowledge' ? BRANCH_INFO.knowledge.color : '#111111'}
             strokeWidth={branch === 'knowledge' ? 3 : 2}
             className={branch === 'knowledge' ? 'diagram-draw' : undefined}
           />
@@ -142,7 +142,7 @@ export function Fig4TopicFlow() {
             key={`lower-${branch ?? 'none'}`}
             d="M470 128 C 495 145 495 160 512 162"
             fill="none"
-            stroke={branch === 'escalate' ? BRANCH_INFO.escalate.color : '#1E2447'}
+            stroke={branch === 'escalate' ? BRANCH_INFO.escalate.color : '#111111'}
             strokeWidth={branch === 'escalate' ? 3 : 2}
             className={branch === 'escalate' ? 'diagram-draw' : undefined}
           />
@@ -159,7 +159,7 @@ export function Fig4TopicFlow() {
             className={`rounded-pill border px-4 py-2 font-mono text-xs uppercase tracking-wide ${
               branch === b
                 ? 'border-transparent text-white'
-                : 'border-line bg-card hover:border-violet'
+                : 'border-line bg-card hover:border-accent'
             }`}
             style={branch === b ? { backgroundColor: BRANCH_INFO[b].color } : undefined}
           >

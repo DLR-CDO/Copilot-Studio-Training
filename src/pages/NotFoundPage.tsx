@@ -10,7 +10,7 @@ export function NotFoundPage() {
       </p>
       <Link
         to="/"
-        className="mt-6 inline-flex rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white"
+        className="mt-6 inline-flex rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white"
       >
         Back to home
       </Link>

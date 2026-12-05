@@ -42,7 +42,7 @@ function StatusDot({ status, number }: { status: ModuleStatus; number: number })
   return (
     <span
       className={`${base} border-2 bg-card ${
-        status === 'in-progress' ? 'border-violet text-violet-text' : 'border-field text-muted'
+        status === 'in-progress' ? 'border-accent text-accent-text' : 'border-field text-muted'
       }`}
     >
       {number}
@@ -77,7 +77,7 @@ function useSectionInView(sections: ModuleSection[]): string | null {
 
 const linkClass = ({ isActive }: { isActive: boolean }) =>
   `flex min-h-10 items-center rounded-block px-2 py-1 ${
-    isActive ? 'bg-violet-soft font-semibold text-violet-text' : 'hover:bg-hover'
+    isActive ? 'bg-accent-soft font-semibold text-accent-text' : 'hover:bg-hover'
   }`
 
 export function Sidebar({ open, onClose, onOpenSaveLink }: SidebarProps) {
@@ -143,7 +143,7 @@ export function Sidebar({ open, onClose, onOpenSaveLink }: SidebarProps) {
               {isCurrent ? (
                 <ul
                   aria-label="Sections of this module"
-                  className="relative mb-2 ml-[19px] mt-1 border-l-2 border-violet py-1 pl-4"
+                  className="relative mb-2 ml-[19px] mt-1 border-l-2 border-accent py-1 pl-4"
                 >
                   {sections.map((section) => (
                     <li key={section.id}>
@@ -153,7 +153,7 @@ export function Sidebar({ open, onClose, onOpenSaveLink }: SidebarProps) {
                         aria-current={here === section.id ? 'location' : undefined}
                         className={`flex min-h-9 items-center justify-between gap-2 rounded-md px-2 py-1 ${
                           here === section.id
-                            ? 'bg-violet-soft font-semibold text-violet-text'
+                            ? 'bg-accent-soft font-semibold text-accent-text'
                             : 'text-ink-soft hover:bg-hover'
                         }`}
                       >
@@ -222,7 +222,7 @@ export function Sidebar({ open, onClose, onOpenSaveLink }: SidebarProps) {
               onClose()
               onOpenSaveLink()
             }}
-            className="flex min-h-10 w-full items-center gap-2 rounded-block px-2 py-1 text-left font-semibold text-violet-text hover:bg-hover"
+            className="flex min-h-10 w-full items-center gap-2 rounded-block px-2 py-1 text-left font-semibold text-accent-text hover:bg-hover"
           >
             <Icon name="bookmark" className="size-4" />
             Save this link

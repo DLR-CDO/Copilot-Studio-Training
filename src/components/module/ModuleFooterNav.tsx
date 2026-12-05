@@ -44,7 +44,7 @@ export function ModuleFooterNav({
           completed
             ? 'bg-teal-soft text-teal-text'
             : canComplete
-              ? 'bg-violet text-on-violet hover:bg-violet-text'
+              ? 'bg-accent text-on-accent hover:bg-accent-text'
               : 'cursor-not-allowed bg-hover text-muted'
         }`}
       >
@@ -71,7 +71,7 @@ export function ModuleFooterNav({
             to="/assessment"
             className={
               completed
-                ? 'inline-flex min-h-11 items-center gap-2 rounded-block bg-violet px-5 text-[15px] font-semibold text-on-violet hover:bg-violet-text'
+                ? 'inline-flex min-h-11 items-center gap-2 rounded-block bg-accent px-5 text-[15px] font-semibold text-on-accent hover:bg-accent-text'
                 : pagerLink
             }
           >

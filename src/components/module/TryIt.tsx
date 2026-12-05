@@ -29,7 +29,7 @@ export function TryIt({ text, done, reflection, onToggle, onReflection }: TryItP
           rows={3}
           aria-describedby="try-it-reflection-hint"
           placeholder="For example: it cited the right file for 4 of 5 questions."
-          className="mt-2 block w-full rounded-block border border-field bg-card px-3.5 py-3 leading-normal placeholder:text-muted focus-visible:border-violet focus-visible:outline-offset-0"
+          className="mt-2 block w-full rounded-block border border-field bg-card px-3.5 py-3 leading-normal placeholder:text-muted focus-visible:border-accent focus-visible:outline-offset-0"
         />
         <label
           htmlFor="try-it-done"
@@ -39,7 +39,7 @@ export function TryIt({ text, done, reflection, onToggle, onReflection }: TryItP
             id="try-it-done"
             type="checkbox"
             value="I did this"
-            className="size-5 accent-violet"
+            className="size-5 accent-accent"
             checked={done}
             disabled={!done && !written}
             aria-describedby={!done && !written ? 'try-it-tick-hint' : undefined}

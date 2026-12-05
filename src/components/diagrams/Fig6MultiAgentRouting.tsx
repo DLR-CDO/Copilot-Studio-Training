@@ -59,7 +59,7 @@ export function Fig6MultiAgentRouting() {
           <title id={titleId}>
             Diagram: a parent agent routes questions to specialist child agents
           </title>
-          <rect x="245" y="10" width="150" height="70" rx="12" fill="#6B5BD2" />
+          <rect x="245" y="10" width="150" height="70" rx="12" fill="#1F00FF" />
           <text x="320" y="32" textAnchor="middle" className="stw">
             Parent agent
           </text>
@@ -70,7 +70,7 @@ export function Fig6MultiAgentRouting() {
             className="stm"
             fontFamily="Consolas"
             fontSize={10.5}
-            fill="#EEEBFA"
+            fill="#E9E6FF"
           >
             {asked ? `"${asked.question}"` : 'routes the question'}
           </WrapText>
@@ -95,7 +95,7 @@ export function Fig6MultiAgentRouting() {
                     height={box.height}
                     rx="10"
                     fill={isActive ? '#E3F3F2' : '#fff'}
-                    stroke={isActive ? '#6B5BD2' : '#0E8C86'}
+                    stroke={isActive ? '#1F00FF' : '#0E8C86'}
                     strokeWidth={isActive ? 3 : 2}
                     style={{
                       transition: 'fill 200ms ease, stroke 200ms ease, stroke-width 200ms ease',
@@ -127,7 +127,7 @@ export function Fig6MultiAgentRouting() {
               key={asked?.id === preset.id ? `${preset.id}-${runId}` : preset.id}
               d={preset.pathD}
               fill="none"
-              stroke={asked?.id === preset.id ? '#6B5BD2' : '#1E2447'}
+              stroke={asked?.id === preset.id ? '#1F00FF' : '#111111'}
               strokeWidth={asked?.id === preset.id ? 3 : 2}
               className={asked?.id === preset.id ? 'diagram-draw' : undefined}
             />
@@ -146,8 +146,8 @@ export function Fig6MultiAgentRouting() {
               aria-pressed={asked?.id === preset.id}
               className={`rounded-pill border px-3 py-1.5 text-sm ${
                 asked?.id === preset.id
-                  ? 'border-violet bg-violet-soft text-ink'
-                  : 'border-line bg-card hover:border-violet'
+                  ? 'border-accent bg-accent-soft text-ink'
+                  : 'border-line bg-card hover:border-accent'
               }`}
             >
               {preset.question}

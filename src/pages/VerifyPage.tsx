@@ -48,7 +48,7 @@ export function VerifyPage() {
         </label>
         <button
           type="submit"
-          className="rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white"
+          className="rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white"
         >
           Verify
         </button>

@@ -25,7 +25,7 @@ export function Fig5Tools() {
           <title id={titleId}>
             Diagram: the agent uses connectors as tools to act in other systems
           </title>
-          <rect x="40" y="70" width="130" height="58" rx="12" fill="#6B5BD2" />
+          <rect x="40" y="70" width="130" height="58" rx="12" fill="#1F00FF" />
           <text x="105" y="104" textAnchor="middle" className="stw">
             Agent
           </text>
@@ -75,14 +75,14 @@ export function Fig5Tools() {
             </g>
           ))}
 
-          <path d="M170 99 L232 99" stroke="#1E2447" strokeWidth="2" />
-          <path d="M226 93 L236 99 L226 105" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M390 90 C 425 80 425 45 452 40" fill="none" stroke="#1E2447" strokeWidth="2" />
-          <path d="M390 99 L452 100" fill="none" stroke="#1E2447" strokeWidth="2" />
+          <path d="M170 99 L232 99" stroke="#111111" strokeWidth="2" />
+          <path d="M226 93 L236 99 L226 105" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M390 90 C 425 80 425 45 452 40" fill="none" stroke="#111111" strokeWidth="2" />
+          <path d="M390 99 L452 100" fill="none" stroke="#111111" strokeWidth="2" />
           <path
             d="M390 108 C 425 118 425 155 452 160"
             fill="none"
-            stroke="#1E2447"
+            stroke="#111111"
             strokeWidth="2"
           />
         </svg>
@@ -92,7 +92,7 @@ export function Fig5Tools() {
         <button
           type="button"
           onClick={cycle}
-          className="rounded-pill border border-line bg-card px-4 py-2 font-mono text-xs uppercase tracking-wide hover:border-violet"
+          className="rounded-pill border border-line bg-card px-4 py-2 font-mono text-xs uppercase tracking-wide hover:border-accent"
         >
           Show other examples
         </button>

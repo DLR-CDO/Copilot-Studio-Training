@@ -13,7 +13,7 @@ export function HarnessBanner({ className = '' }: { className?: string }) {
           href={HARNESSES_URL}
           target="_blank"
           rel="noreferrer"
-          className="text-violet-text underline underline-offset-2"
+          className="text-accent-text underline underline-offset-2"
         >
           Compare the harnesses on Microsoft Learn
         </a>

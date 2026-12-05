@@ -25,7 +25,7 @@ export function HelpPage() {
           </p>
           <a
             href={mailto(SUPPORT_EMAIL, 'Copilot Studio Fundamentals: help request')}
-            className="mt-3 inline-block break-all font-semibold text-violet underline"
+            className="mt-3 inline-block break-all font-semibold text-accent underline"
           >
             {SUPPORT_EMAIL}
           </a>
@@ -44,7 +44,7 @@ export function HelpPage() {
           <p className="mt-3 font-semibold">{COURSE_BUILDER.name}</p>
           <a
             href={mailto(COURSE_BUILDER.email, 'Copilot Studio Fundamentals: course feedback')}
-            className="inline-block break-all text-violet underline"
+            className="inline-block break-all text-accent underline"
           >
             {COURSE_BUILDER.email}
           </a>

@@ -9,7 +9,7 @@ export function Table({ headers, rows, caption }: TableProps) {
     <div className="my-4 overflow-x-auto rounded-block border border-line">
       <table className="w-full min-w-[320px] border-collapse text-left text-sm">
         {caption ? <caption className="sr-only">{caption}</caption> : null}
-        <thead className="bg-violet-soft">
+        <thead className="bg-accent-soft">
           <tr>
             {headers.map((h) => (
               <th key={h} className="border-b border-line px-4 py-2.5 font-display font-semibold">

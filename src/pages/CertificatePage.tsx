@@ -57,7 +57,7 @@ function NameForm({ current, ready }: { current: string; ready: boolean }) {
         <button
           type="submit"
           disabled={status === 'saving' || draft.trim().length < 2}
-          className="rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
+          className="rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90 disabled:opacity-50"
         >
           {status === 'saving' ? 'Saving…' : ready ? 'Save and issue certificate' : 'Save name'}
         </button>
@@ -120,14 +120,14 @@ export function CertificatePage() {
             <dd className="font-mono font-semibold">{certificate.id}</dd>
             <dt className="text-muted">Verify at</dt>
             <dd className="break-all">
-              <a href={certificate.verifyUrl} className="text-violet underline">
+              <a href={certificate.verifyUrl} className="text-accent underline">
                 {certificate.verifyUrl}
               </a>
             </dd>
           </dl>
           <a
             href={CERTIFICATE_PDF_URL}
-            className="mt-5 inline-flex rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90"
+            className="mt-5 inline-flex rounded-pill bg-accent px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90"
           >
             Download PDF
           </a>
@@ -162,7 +162,7 @@ export function CertificatePage() {
                 >
                   <Link
                     to={`/module/${mod.id}#quiz`}
-                    className="font-display font-semibold hover:text-violet"
+                    className="font-display font-semibold hover:text-accent"
                   >
                     {String(mod.id).padStart(2, '0')} · {mod.title}
                   </Link>
@@ -173,7 +173,7 @@ export function CertificatePage() {
               )
             })}
             <li className="flex flex-wrap items-center justify-between gap-2 rounded-inner border border-line bg-card px-4 py-3">
-              <Link to="/assessment" className="font-display font-semibold hover:text-violet">
+              <Link to="/assessment" className="font-display font-semibold hover:text-accent">
                 {FINAL_ASSESSMENT.title}
               </Link>
               <span

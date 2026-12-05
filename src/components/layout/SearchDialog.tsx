@@ -107,7 +107,7 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
                     onClick={() => goToResult(result)}
                     onMouseEnter={() => setActiveIndex(i)}
                     className={`block w-full rounded-inner px-3 py-2.5 text-left ${
-                      i === activeIndex ? 'bg-violet-soft' : 'hover:bg-paper'
+                      i === activeIndex ? 'bg-accent-soft' : 'hover:bg-paper'
                     }`}
                   >
                     <p className="text-xs text-teal-text">

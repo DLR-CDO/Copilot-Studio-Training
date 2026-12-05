@@ -42,7 +42,7 @@ function goTo(selector: string, focusSelector?: string) {
 }
 
 const buttonClass =
-  'inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-block bg-violet px-4 text-[15px] font-semibold text-on-violet hover:bg-violet-text sm:px-5'
+  'inline-flex min-h-11 shrink-0 items-center gap-2 whitespace-nowrap rounded-block bg-accent px-4 text-[15px] font-semibold text-on-accent hover:bg-accent-text sm:px-5'
 
 /** Fixed to the bottom of a module page: always names the one next thing to do. */
 export function NextStepBar({
@@ -115,7 +115,7 @@ export function NextStepBar({
     <div
       role="region"
       aria-label="Next step"
-      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card shadow-[0_-8px_24px_-16px_rgb(18_22_43/0.3)] print:hidden"
+      className="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-card shadow-[0_-8px_24px_-16px_rgb(0_0_0/0.3)] print:hidden"
     >
       <div className="mx-auto flex max-w-[1320px] items-center gap-3 px-4 py-3 sm:gap-4 lg:px-12">
         <p className="min-w-0 flex-1 leading-tight">

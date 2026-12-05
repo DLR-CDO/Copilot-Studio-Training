@@ -29,11 +29,11 @@ export function Celebration({ active, onDone }: CelebrationProps) {
       aria-live="polite"
     >
       <div
-        className={`rounded-card border border-violet bg-card px-8 py-6 text-center shadow-xl ${
+        className={`rounded-card border border-accent bg-card px-8 py-6 text-center shadow-xl ${
           reduced ? '' : 'animate-[pop_0.4s_ease-out]'
         }`}
       >
-        <p className="font-display text-2xl font-bold text-violet">Module complete!</p>
+        <p className="font-display text-2xl font-bold text-accent">Module complete!</p>
         <p className="mt-1 text-sm text-muted">Nice work — the next module is unlocked.</p>
       </div>
       {!reduced
@@ -44,7 +44,7 @@ export function Celebration({ active, onDone }: CelebrationProps) {
               style={{
                 left: `${10 + ((i * 37) % 80)}%`,
                 top: `${20 + ((i * 53) % 60)}%`,
-                background: i % 3 === 0 ? '#6B5BD2' : i % 3 === 1 ? '#0E8C86' : '#F2B33D',
+                background: i % 3 === 0 ? '#1F00FF' : i % 3 === 1 ? '#0E8C86' : '#F2B33D',
                 animation: `confetti 1.2s ease-out ${i * 0.04}s both`,
               }}
             />

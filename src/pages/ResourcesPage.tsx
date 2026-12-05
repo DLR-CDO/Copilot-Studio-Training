@@ -14,7 +14,7 @@ export function ResourcesPage() {
       </p>
 
       <section className="mt-8" aria-labelledby="keep-learning-heading">
-        <h2 id="keep-learning-heading" className="font-display text-lg font-bold text-violet">
+        <h2 id="keep-learning-heading" className="font-display text-lg font-bold text-accent">
           Keep learning
         </h2>
         <ul className="mt-3 space-y-3">
@@ -24,7 +24,7 @@ export function ResourcesPage() {
                 href={link.url}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="font-display font-semibold text-violet underline decoration-violet-soft underline-offset-2 hover:decoration-violet"
+                className="font-display font-semibold text-accent underline decoration-accent-soft underline-offset-2 hover:decoration-accent"
               >
                 {link.label}
               </a>
@@ -43,7 +43,7 @@ export function ResourcesPage() {
             <div key={group.moduleId} className="rounded-card border border-line bg-card p-5">
               <Link
                 to={`/module/${group.moduleId}`}
-                className="font-display text-sm font-bold hover:text-violet"
+                className="font-display text-sm font-bold hover:text-accent"
               >
                 {String(group.moduleId).padStart(2, '0')} · {group.title}
               </Link>
@@ -54,7 +54,7 @@ export function ResourcesPage() {
                       href={link.url}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="text-violet underline decoration-violet-soft underline-offset-2 hover:decoration-violet"
+                      className="text-accent underline decoration-accent-soft underline-offset-2 hover:decoration-accent"
                     >
                       {link.label}
                     </a>
