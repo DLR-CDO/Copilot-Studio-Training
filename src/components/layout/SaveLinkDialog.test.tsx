@@ -1,4 +1,4 @@
-import { render, screen } from '@testing-library/react'
+import { render, screen, waitFor } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { MemoryRouter } from 'react-router-dom'
 import { describe, expect, it } from 'vitest'
@@ -24,7 +24,8 @@ describe('Save this link reminder', () => {
     const first = renderApp()
     expect(await screen.findByRole('dialog', { name: /Save this link/ })).toBeInTheDocument()
     expect(screen.getByRole('textbox', { name: 'Course link' })).toHaveValue(COURSE_URL)
-    expect(screen.getByRole('button', { name: "I've saved it" })).toHaveFocus()
+    // The app shell can mount again once the session loads, so wait for the dialog that stays.
+    await waitFor(() => expect(screen.getByRole('button', { name: "I've saved it" })).toHaveFocus())
 
     await user.keyboard('{Escape}')
     expect(dialog()).not.toBeInTheDocument()
