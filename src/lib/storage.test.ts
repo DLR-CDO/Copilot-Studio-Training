@@ -3,38 +3,39 @@ import { createDefaultState, loadState, migrateState, resetState, saveState } fr
 import { STORAGE_KEY } from '../content/types'
 
 describe('storage migration & reset', () => {
-  it('defaults theme to dark and persists an explicit light choice', () => {
+  it('defaults theme to light and persists an explicit dark choice', () => {
     const state = createDefaultState()
-    expect(state.theme).toBe('dark')
+    expect(state.theme).toBe('light')
     expect(state.themeChosen).toBe(false)
-    state.theme = 'light'
+    state.theme = 'dark'
     state.themeChosen = true
     saveState(state, localStorage)
     const loaded = loadState(localStorage)
-    expect(loaded.theme).toBe('light')
+    expect(loaded.theme).toBe('dark')
     expect(loaded.themeChosen).toBe(true)
-    expect(document.documentElement.dataset.theme).toBe('light')
+    expect(document.documentElement.dataset.theme).toBe('dark')
   })
 
-  it('upgrades legacy light saves without themeChosen to dark', () => {
+  it('moves saves without themeChosen to light, the default', () => {
     localStorage.setItem(
       STORAGE_KEY,
       JSON.stringify({
         version: 1,
         freeRoam: false,
-        theme: 'light',
+        theme: 'dark',
         modules: {},
       }),
     )
     const loaded = loadState(localStorage)
-    expect(loaded.theme).toBe('dark')
+    expect(loaded.theme).toBe('light')
     expect(loaded.themeChosen).toBe(false)
-    expect(document.documentElement.dataset.theme).toBe('dark')
+    expect(document.documentElement.dataset.theme).toBe('light')
   })
 
   it('preserves theme and free roam when resetting progress', () => {
     const state = createDefaultState()
     state.theme = 'dark'
+    state.themeChosen = true
     state.freeRoam = true
     state.modules['1']!.completed = true
     saveState(state, localStorage)
@@ -44,13 +45,13 @@ describe('storage migration & reset', () => {
     expect(fresh.freeRoam).toBe(true)
   })
 
-  it('migrates missing theme to dark', () => {
+  it('migrates missing theme to light', () => {
     const migrated = migrateState({
       version: 1,
       freeRoam: false,
       modules: {},
     })
-    expect(migrated.theme).toBe('dark')
+    expect(migrated.theme).toBe('light')
   })
 
   it('creates a default v1 state with 10 modules', () => {

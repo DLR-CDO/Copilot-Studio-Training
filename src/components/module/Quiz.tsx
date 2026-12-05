@@ -3,6 +3,7 @@ import type { QuizAttemptView, QuizScope } from '../../content/types'
 import type { QuizOutcome } from '../../lib/api'
 import { arrangeForDisplay, type DisplayQuestion, type QuizAnswers } from '../../lib/quiz'
 import { useLearner } from '../../lib/useLearner'
+import { Icon } from '../ui/Icon'
 import { Callout } from '../ui/Callout'
 
 interface QuizProps {
@@ -66,17 +67,13 @@ export function Quiz({
   }, [phase])
 
   return (
-    <section id="quiz" className="scroll-mt-28 rounded-card border border-line bg-card p-5">
-      <div className="mb-4 flex flex-wrap items-baseline justify-between gap-2">
-        <h2
-          ref={headingRef}
-          tabIndex={-1}
-          className="font-display text-sm font-bold uppercase tracking-[0.06em] outline-none"
-        >
+    <section id="quiz" className="scroll-mt-24 rounded-card border border-line bg-card p-5 sm:p-6">
+      <div className="mb-4">
+        <h2 ref={headingRef} tabIndex={-1} className="font-display text-xl font-bold outline-none">
           {title}
         </h2>
         {!locked ? (
-          <p className="font-mono text-xs text-muted">
+          <p className="mt-1 text-sm text-muted">
             {summary}
             {attempts > 0 ? ` · best: ${bestPercent}% · attempts: ${attempts}` : ''}
           </p>
@@ -96,7 +93,7 @@ export function Quiz({
           <button
             type="button"
             onClick={() => void begin()}
-            className="rounded-pill bg-violet px-5 py-2.5 font-display text-sm font-semibold text-white hover:opacity-90"
+            className="min-h-11 rounded-block bg-violet px-5 text-[15px] font-semibold text-on-violet hover:bg-violet-text"
           >
             {attempts > 0 ? 'Take the quiz again' : 'Start the quiz'}
           </button>
@@ -114,7 +111,7 @@ export function Quiz({
           <button
             type="button"
             onClick={() => void begin()}
-            className="rounded-pill border border-line px-5 py-2.5 font-display text-sm font-semibold hover:border-violet"
+            className="min-h-11 rounded-block border border-line bg-card px-5 text-[15px] font-semibold hover:border-ink"
           >
             Try again
           </button>
@@ -198,7 +195,7 @@ function QuizAttempt({ view, onRetake }: QuizAttemptProps) {
 
   return (
     <form onSubmit={(e) => void handleSubmit(e)} noValidate>
-      <div className="space-y-6">
+      <div>
         {display.map((d, index) => (
           <QuizQuestionField
             key={d.question.id}
@@ -222,10 +219,10 @@ function QuizAttempt({ view, onRetake }: QuizAttemptProps) {
             type="submit"
             aria-disabled={!canSubmit}
             aria-describedby={allAnswered ? undefined : submitHintId}
-            className={`rounded-pill px-5 py-2.5 font-display text-sm font-semibold ${
+            className={`min-h-11 rounded-block px-5 text-[15px] font-semibold ${
               canSubmit
-                ? 'bg-violet text-white hover:opacity-90'
-                : 'cursor-not-allowed bg-line text-muted'
+                ? 'bg-violet text-on-violet hover:bg-violet-text'
+                : 'cursor-not-allowed bg-hover text-muted'
             }`}
           >
             {submitting ? 'Grading…' : 'Submit answers'}
@@ -262,7 +259,7 @@ function QuizAttempt({ view, onRetake }: QuizAttemptProps) {
         <button
           type="button"
           onClick={onRetake}
-          className="mt-3 rounded-pill border border-line px-5 py-2.5 font-display text-sm font-semibold hover:border-violet"
+          className="mt-3 min-h-11 rounded-block border border-line bg-card px-5 text-[15px] font-semibold hover:border-ink"
         >
           {submitError ? 'Start again' : 'Retake with new questions'}
         </button>
@@ -303,11 +300,6 @@ function QuizQuestionField({
     setMoveMessage(`Moved "${label}" to position ${to + 1} of ${order.length}.`)
   }
   const correct = result?.correct === true
-  const feedbackClass = !result
-    ? 'border-line bg-paper'
-    : correct
-      ? 'border-teal bg-teal-soft/40'
-      : 'border-red bg-red-soft/40'
   const fieldId = useId()
   const promptId = `${fieldId}-prompt`
   const groupName = `${fieldId}-answer`
@@ -316,9 +308,9 @@ function QuizQuestionField({
     <fieldset
       role={question.type === 'order' ? undefined : 'radiogroup'}
       aria-labelledby={promptId}
-      className={`rounded-block border px-4 py-4 ${feedbackClass}`}
+      className="border-t border-line py-6"
     >
-      <legend id={promptId} className="mb-3 px-1 text-[15px] font-semibold leading-snug">
+      <legend id={promptId} className="mb-3 text-[17px] font-semibold leading-snug">
         {index + 1}. {question.prompt}
       </legend>
 
@@ -332,8 +324,10 @@ function QuizQuestionField({
               <label
                 key={optionId}
                 htmlFor={optionId}
-                className={`flex cursor-pointer items-start gap-2 rounded-inner border px-3 py-2 text-sm ${
-                  selected ? 'border-violet bg-violet-soft' : 'border-line bg-card'
+                className={`flex min-h-12 cursor-pointer items-start gap-3 rounded-block border px-3.5 py-3 has-disabled:cursor-default ${
+                  selected
+                    ? 'border-violet bg-violet-soft'
+                    : 'border-line bg-card hover:border-field'
                 }`}
               >
                 <input
@@ -341,7 +335,7 @@ function QuizQuestionField({
                   type="radio"
                   name={groupName}
                   value={optionText}
-                  className="mt-0.5 size-4 accent-violet"
+                  className="mt-0.5 size-5 shrink-0 accent-violet"
                   checked={selected}
                   disabled={graded}
                   onChange={() => onChoice(optionIndex)}
@@ -363,8 +357,10 @@ function QuizQuestionField({
               <label
                 key={optionText}
                 htmlFor={optionId}
-                className={`flex cursor-pointer items-center gap-2 rounded-inner border px-4 py-2 text-sm ${
-                  selected ? 'border-violet bg-violet-soft' : 'border-line bg-card'
+                className={`flex min-h-12 min-w-28 cursor-pointer items-center gap-3 rounded-block border px-3.5 py-3 has-disabled:cursor-default ${
+                  selected
+                    ? 'border-violet bg-violet-soft'
+                    : 'border-line bg-card hover:border-field'
                 }`}
               >
                 <input
@@ -372,7 +368,7 @@ function QuizQuestionField({
                   type="radio"
                   name={groupName}
                   value={optionText}
-                  className="size-4 accent-violet"
+                  className="size-5 shrink-0 accent-violet"
                   checked={selected}
                   disabled={graded}
                   onChange={() => onTruth(value)}
@@ -392,30 +388,30 @@ function QuizQuestionField({
               return (
                 <li
                   key={stepIndex}
-                  className="flex items-center gap-3 rounded-inner border border-line bg-card px-3 py-2 text-sm"
+                  className="flex items-center gap-3 rounded-block border border-line bg-card py-0.5 pl-3.5 pr-1"
                 >
-                  <span aria-hidden="true" className="font-mono text-xs text-muted">
+                  <span aria-hidden="true" className="tabular-nums text-muted">
                     {position + 1}.
                   </span>
                   <span className="flex-1">{label}</span>
-                  <div className="flex gap-1">
+                  <div className="flex">
                     <button
                       type="button"
                       disabled={graded || position === 0}
                       onClick={() => move(position, position - 1, label)}
                       aria-label={`Move "${label}" up`}
-                      className="rounded-inner border border-line px-2 py-1 text-xs hover:border-violet disabled:cursor-not-allowed disabled:opacity-40"
+                      className="grid size-11 place-items-center rounded-block hover:bg-hover disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
                     >
-                      ↑
+                      <Icon name="up" />
                     </button>
                     <button
                       type="button"
                       disabled={graded || position === order.length - 1}
                       onClick={() => move(position, position + 1, label)}
                       aria-label={`Move "${label}" down`}
-                      className="rounded-inner border border-line px-2 py-1 text-xs hover:border-violet disabled:cursor-not-allowed disabled:opacity-40"
+                      className="grid size-11 place-items-center rounded-block hover:bg-hover disabled:cursor-not-allowed disabled:opacity-35 disabled:hover:bg-transparent"
                     >
-                      ↓
+                      <Icon name="down" />
                     </button>
                   </div>
                 </li>
@@ -430,17 +426,14 @@ function QuizQuestionField({
 
       <div aria-live="polite">
         {result ? (
-          <p className={`mt-3 text-sm ${correct ? 'text-teal' : 'text-red'}`}>
-            <strong>
-              <span aria-hidden="true">{correct ? '✓ ' : '✗ '}</span>
-              {correct ? 'Correct.' : 'Not quite.'}
-            </strong>{' '}
+          <p className={`mt-3 text-[15px] ${correct ? 'text-teal-text' : 'text-red-text'}`}>
+            <strong>{correct ? 'Correct.' : 'Not quite.'}</strong>{' '}
             <span className="text-ink">{result.explanation}</span>{' '}
             <a
               href={result.sourceUrl}
               target="_blank"
               rel="noreferrer"
-              className="text-violet underline underline-offset-2"
+              className="text-violet-text underline underline-offset-2"
             >
               Source on Microsoft Learn
             </a>

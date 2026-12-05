@@ -6,6 +6,7 @@ import { LearnerProvider } from '../../lib/LearnerProvider'
 import { expectQuestionGroupsNamed, seriousViolations } from '../../test/a11y'
 import { installFakeServer } from '../../test/fakeServer'
 import { Quiz } from './Quiz'
+import { rememberSavedLink } from '../../lib/savedLink'
 
 const allAnswers = new Set(
   Object.values(quizzesByModule).flatMap((bank) =>
@@ -51,6 +52,7 @@ async function startQuiz(user: ReturnType<typeof userEvent.setup>) {
 
 beforeEach(() => {
   localStorage.clear()
+  rememberSavedLink()
 })
 
 afterEach(() => {

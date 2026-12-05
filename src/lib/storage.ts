@@ -2,7 +2,7 @@ import type { LearnerState, ModuleProgress, ThemeMode } from '../content/types'
 import { MODULE_COUNT, STORAGE_KEY } from '../content/types'
 
 function coerceTheme(raw: unknown): ThemeMode {
-  return raw === 'light' ? 'light' : 'dark'
+  return raw === 'dark' ? 'dark' : 'light'
 }
 
 /** Apply theme class/attribute for CSS variable overrides. */
@@ -33,7 +33,7 @@ export function createDefaultState(): LearnerState {
   return {
     version: 1,
     freeRoam: false,
-    theme: 'dark',
+    theme: 'light',
     themeChosen: false,
     modules,
   }
@@ -127,10 +127,10 @@ export function migrateState(raw: unknown): LearnerState {
       modules[key] = coerceModuleProgress(rawModules[key])
     }
 
-    // Dark is primary. Old saves with theme:"light" from the previous default
-    // are upgraded to dark unless the learner explicitly chose a theme.
+    // Light is primary. Saves made while dark was the default are moved to light
+    // unless the learner explicitly chose a theme.
     const themeChosen = raw.themeChosen === true
-    const theme: ThemeMode = themeChosen ? coerceTheme(raw.theme) : 'dark'
+    const theme: ThemeMode = themeChosen ? coerceTheme(raw.theme) : 'light'
 
     return {
       version: 1,

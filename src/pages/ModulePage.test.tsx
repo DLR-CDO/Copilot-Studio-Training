@@ -6,6 +6,7 @@ import App from '../App'
 import { getModuleById } from '../content/modules'
 import { createDefaultState } from '../lib/storage'
 import { installFakeServer } from '../test/fakeServer'
+import { rememberSavedLink } from '../lib/savedLink'
 
 function renderAt(path: string) {
   return render(
@@ -19,6 +20,7 @@ let deps: ReturnType<typeof installFakeServer>
 
 beforeEach(async () => {
   localStorage.clear()
+  rememberSavedLink()
   deps = installFakeServer()
   await deps.service.saveUiState(
     { email: deps.config.mockUsers[0]! },

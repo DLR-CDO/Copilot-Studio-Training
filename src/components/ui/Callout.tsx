@@ -6,32 +6,28 @@ interface CalloutProps {
   children: ReactNode
 }
 
+/* A full tint carries the meaning; no stripe down one side. */
 const styles: Record<CalloutProps['variant'], string> = {
-  why: 'border-teal bg-teal-soft',
-  watch: 'border-red bg-red-soft',
-  try: 'border-sun bg-sun-soft',
-  info: 'border-violet bg-violet-soft',
+  why: 'bg-teal-soft',
+  watch: 'bg-red-soft',
+  try: 'bg-sun-soft',
+  info: 'border border-line bg-paper',
+}
+
+const titleStyles: Record<CalloutProps['variant'], string> = {
+  why: 'text-teal-text',
+  watch: 'text-red-text',
+  try: 'text-ink',
+  info: 'text-ink',
 }
 
 export function Callout({ variant, title, children }: CalloutProps) {
   return (
-    <div className={`rounded-r-[10px] border-l-4 px-4 py-3 ${styles[variant]}`}>
+    <div className={`rounded-block px-5 py-4 sm:px-6 sm:py-5 ${styles[variant]}`}>
       {title ? (
-        <p
-          className={`mb-1 font-display text-sm font-bold uppercase tracking-wide ${
-            variant === 'why'
-              ? 'text-teal'
-              : variant === 'watch'
-                ? 'text-red'
-                : variant === 'try'
-                  ? 'text-ink'
-                  : 'text-violet'
-          }`}
-        >
-          {title}
-        </p>
+        <p className={`mb-2 font-display text-xl font-bold ${titleStyles[variant]}`}>{title}</p>
       ) : null}
-      <div className="text-[15px]">{children}</div>
+      <div>{children}</div>
     </div>
   )
 }

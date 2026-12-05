@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { searchModules, SEARCH_SECTION_ANCHORS, type SearchResult } from '../../lib/searchIndex'
+import { Icon } from '../ui/Icon'
 
 interface SearchDialogProps {
   open: boolean
@@ -69,9 +70,7 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
           Search the course
         </h2>
         <div className="flex items-center gap-2 border-b border-line px-4 py-3">
-          <span aria-hidden="true" className="text-muted">
-            ⌕
-          </span>
+          <Icon name="search" className="size-5 text-muted" />
           <input
             ref={inputRef}
             type="search"
@@ -84,9 +83,9 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
           <button
             type="button"
             onClick={onClose}
-            className="shrink-0 rounded-pill border border-line px-2 py-1 font-mono text-[10px] uppercase tracking-wide text-muted hover:border-violet"
+            className="shrink-0 rounded-block border border-line px-2.5 py-1.5 text-xs text-muted hover:border-ink hover:text-ink"
           >
-            Esc
+            Close
           </button>
         </div>
 
@@ -111,10 +110,10 @@ function SearchDialogContent({ onClose }: { onClose: () => void }) {
                       i === activeIndex ? 'bg-violet-soft' : 'hover:bg-paper'
                     }`}
                   >
-                    <p className="font-mono text-[10px] uppercase tracking-wide text-teal">
+                    <p className="text-xs text-teal-text">
                       {result.section === 'glossary'
                         ? 'Glossary'
-                        : `${String(result.moduleId).padStart(2, '0')} · ${result.moduleTitle} · ${result.sectionLabel}`}
+                        : `Module ${result.moduleId} · ${result.moduleTitle} · ${result.sectionLabel}`}
                     </p>
                     <p className="mt-0.5 line-clamp-2 text-sm text-ink">{result.snippet}</p>
                   </button>

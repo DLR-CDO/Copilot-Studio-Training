@@ -7,11 +7,8 @@ interface PillProps {
 
 export function Pill({ children, variant = 'chip' }: PillProps) {
   if (variant === 'ui') {
-    return (
-      <span className="mx-0.5 inline-block rounded-md border border-line bg-paper px-1.5 py-0.5 font-mono text-[12.5px] text-ink">
-        {children}
-      </span>
-    )
+    // The name of something on screen in Copilot Studio.
+    return <span className="font-semibold">{children}</span>
   }
   if (variant === 'kw') {
     return (

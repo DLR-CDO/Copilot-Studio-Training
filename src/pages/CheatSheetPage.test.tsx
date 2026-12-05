@@ -50,7 +50,7 @@ describe('module menu', () => {
         <App />
       </MemoryRouter>,
     )
-    const [nav] = await screen.findAllByRole('navigation', { name: 'Course modules' })
+    const [nav] = await screen.findAllByRole('navigation', { name: 'Course' })
     if (!nav) throw new Error('module menu not found')
     await user.click(within(nav).getByRole('link', { name: /Monitor & improve/ }))
     expect(

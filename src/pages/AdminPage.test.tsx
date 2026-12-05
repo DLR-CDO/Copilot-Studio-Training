@@ -6,6 +6,7 @@ import App from '../App'
 import { quizzesByModule } from '../content/quizzes'
 import { answersFor } from '../../server/testing'
 import { installFakeServer } from '../test/fakeServer'
+import { rememberSavedLink } from '../lib/savedLink'
 
 const ADMIN = 'learner.one@example.com'
 const LEARNER = { email: 'learner.two@example.com' }
@@ -20,6 +21,7 @@ function renderAdmin() {
 
 beforeEach(() => {
   localStorage.clear()
+  rememberSavedLink()
 })
 
 afterEach(() => {

@@ -1,4 +1,4 @@
-import type { Module } from '../content/types'
+import type { Harness, Module } from '../content/types'
 
 /** Modules should be re-checked against Microsoft Learn at least this often. */
 export const REVIEW_INTERVAL_DAYS = 90
@@ -32,4 +32,14 @@ export function daysSinceReview(isoDate: string, now: Date): number {
 
 export function totalMinutes(mods: Pick<Module, 'estimatedMinutes'>[]): number {
   return mods.reduce((sum, m) => sum + m.estimatedMinutes, 0)
+}
+
+const HARNESS_LABELS: Record<Harness, string> = {
+  standard: 'Standard harness',
+  copilot: 'Microsoft Copilot harness',
+  any: 'Any harness',
+}
+
+export function harnessLabel(harness: Harness): string {
+  return HARNESS_LABELS[harness]
 }

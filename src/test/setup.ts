@@ -1,4 +1,5 @@
 import '@testing-library/jest-dom/vitest'
+import { rememberSavedLink } from '../lib/savedLink'
 
 class MemoryStorage implements Storage {
   private store = new Map<string, string>()
@@ -42,6 +43,10 @@ beforeEach(() => {
     value: new MemoryStorage(),
     configurable: true,
   })
+
+  // Learners confirm once that they saved the course link; tests start past that reminder.
+  // Files that clear storage call rememberSavedLink() again.
+  rememberSavedLink()
 
   // jsdom does not implement matchMedia; polyfill it so hooks like
   // usePrefersReducedMotion can be exercised in tests.
