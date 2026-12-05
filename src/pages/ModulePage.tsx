@@ -15,17 +15,17 @@ import { ConceptSection } from '../components/module/ConceptSection'
 import { BuildStepper } from '../components/module/BuildStepper'
 import { Tips, WatchOut } from '../components/module/WatchOut'
 import { ScreenshotFigure } from '../components/module/ScreenshotFigure'
-import { HarnessBanner, HarnessTag } from '../components/module/Harness'
+import { HarnessBanner } from '../components/module/Harness'
 import { TryIt } from '../components/module/TryIt'
 import { GoDeeper } from '../components/module/GoDeeper'
 import { ModuleFooterNav } from '../components/module/ModuleFooterNav'
-import { ModuleMiniMap } from '../components/module/ModuleMiniMap'
+import { NextStepBar } from '../components/module/NextStepBar'
+import { SectionHeading } from '../components/module/SectionHeading'
 import { NotesBox } from '../components/module/NotesBox'
 import { Quiz } from '../components/module/Quiz'
 import { MODULE_QUIZ_SIZE, passPercentFor } from '../lib/assessments'
 import { Celebration } from '../components/module/Celebration'
-import { Callout } from '../components/ui/Callout'
-import { formatMinutes, freshnessLine } from '../lib/moduleMeta'
+import { formatMinutes, freshnessLine, harnessLabel } from '../lib/moduleMeta'
 import { BeforeYouStart } from '../components/module/BeforeYouStart'
 
 export function ModulePage() {
@@ -117,81 +117,79 @@ export function ModulePage() {
 
   const gallery = mod.screenshots.filter((shot) => !shot.afterStep)
 
-  const miniSections = [
-    { id: 'concept', label: 'In plain words', done: true },
-    { id: 'diagram', label: 'Diagram', done: true },
-    {
-      id: 'build',
-      label: 'Build it',
-      done: stepIds.every((sid) => progress.buildSteps[sid]),
-    },
-    ...(mod.watchOuts.length > 0 ? [{ id: 'watch-out', label: 'Watch out', done: true }] : []),
-    ...((mod.tips?.length ?? 0) > 0 ? [{ id: 'tips', label: 'Tips', done: true }] : []),
-    ...(gallery.length > 0 ? [{ id: 'screenshots', label: 'Screenshots', done: true }] : []),
-    { id: 'try-it', label: 'Try it', done: progress.tryItDone },
-    {
-      id: 'quiz',
-      label: 'Knowledge check',
-      done: isQuizPassed(progress, passPercent),
-    },
-    { id: 'notes', label: 'My notes', done: progress.notes.trim().length > 0 },
-    { id: 'go-deeper', label: 'Go deeper', done: true },
-  ]
+  // Some modules open "In plain words" with the same sentence as the lead; show it once.
+  const conceptBlocks = mod.concept.filter(
+    (block, i) =>
+      !(
+        i === 0 &&
+        block.type === 'paragraph' &&
+        block.tokens.map((t) => t.text).join('') === mod.whyItMatters
+      ),
+  )
+
+  const statusLabel =
+    status === 'complete'
+      ? 'Complete'
+      : status === 'in-progress'
+        ? 'In progress'
+        : status === 'locked'
+          ? 'Locked'
+          : 'Not started'
 
   return (
-    <div className="flex gap-8">
-      <article className="mx-auto min-w-0 max-w-3xl flex-1 print:max-w-none">
+    <>
+      <article className="mx-auto min-w-0 max-w-[720px] pb-24 print:max-w-none print:pb-0">
         {!unlocked ? (
-          <div
-            role="status"
-            className="mb-4 rounded-block border-l-4 border-sun bg-sun-soft px-4 py-3 text-sm"
-          >
+          <div role="status" className="mb-6 rounded-block bg-sun-soft px-4 py-3 text-[15px]">
             This module is still locked in the recommended path. You can read ahead, but the quiz
             stays disabled until you complete prior modules — or turn on <strong>Free roam</strong>{' '}
             with this course&apos;s Settings button at the top of the page.
           </div>
         ) : null}
 
-        {mod.harness === 'standard' ? <HarnessBanner className="mb-4" /> : null}
-
-        <header className="rounded-card border border-line bg-card p-6 sm:p-8">
-          <div className="flex flex-wrap items-baseline gap-4">
-            <span className="font-display text-4xl font-extrabold text-violet">
-              {String(moduleId).padStart(2, '0')}
-            </span>
-            <h1 className="font-display text-[26px] font-bold tracking-tight">{mod.title}</h1>
-            <span className="rounded-pill border border-line px-3 py-1 font-mono text-xs capitalize text-muted">
-              {status}
-            </span>
-            <HarnessTag harness={mod.harness} />
-          </div>
-          <p className="mt-2 font-mono text-xs text-muted">{freshnessLine(mod)}</p>
-          <div className="mt-4">
-            <Callout variant="why">
-              <strong className="text-teal">Why it matters:</strong> {mod.whyItMatters}
-            </Callout>
-          </div>
-          <p className="mt-3 font-mono text-xs text-muted">
-            Estimated time: {formatMinutes(mod.estimatedMinutes)}
+        <header>
+          <h1 className="font-display text-[32px] font-bold leading-[1.1] tracking-tight sm:text-[40px]">
+            <span className="sr-only">Module {moduleId}: </span>
+            {mod.title}
+          </h1>
+          <ul className="mt-3 flex flex-wrap text-[15px] text-muted [&>li:not(:last-child)]:after:mx-2.5 [&>li:not(:last-child)]:after:content-['·']">
+            <li>Module {moduleId} of 10</li>
+            <li>Estimated time: {formatMinutes(mod.estimatedMinutes)}</li>
+            <li>{harnessLabel(mod.harness)}</li>
+            <li
+              className={
+                status === 'complete'
+                  ? 'font-semibold text-teal-text'
+                  : status === 'in-progress'
+                    ? 'font-semibold text-violet-text'
+                    : ''
+              }
+            >
+              {statusLabel}
+            </li>
+          </ul>
+          <p className="mt-6 max-w-[60ch] text-lg leading-normal sm:text-xl">
+            <span className="sr-only">Why it matters: </span>
+            {mod.whyItMatters}
           </p>
-          <div className="mt-4 flex flex-wrap gap-2 print:hidden">
+          <div className="mt-6 flex flex-wrap items-center justify-between gap-x-6 gap-y-1 border-t border-line pt-4 text-sm text-muted">
+            <p>{freshnessLine(mod)}</p>
             <button
               type="button"
               onClick={() => window.print()}
-              className="rounded-pill border border-line px-3 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-violet"
+              className="py-1 text-violet-text underline underline-offset-2 print:hidden"
             >
               Print summary
             </button>
           </div>
+          {mod.harness === 'standard' ? <HarnessBanner className="mt-1" /> : null}
         </header>
 
-        <div className="mt-10 space-y-10">
-          <ConceptSection blocks={mod.concept} goodToKnow={mod.goodToKnow} />
+        <div className="mt-14 space-y-16 [&>section]:scroll-mt-24">
+          <ConceptSection blocks={conceptBlocks} goodToKnow={mod.goodToKnow} />
 
-          <section id="diagram" className="scroll-mt-28">
-            <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-[0.06em]">
-              Diagram
-            </h2>
+          <section id="diagram">
+            <SectionHeading>Diagram</SectionHeading>
             <ModuleDiagram id={mod.diagram} />
           </section>
 
@@ -210,10 +208,8 @@ export function ModulePage() {
           <Tips items={mod.tips ?? []} />
 
           {gallery.length > 0 ? (
-            <section id="screenshots" className="scroll-mt-28 space-y-4">
-              <h2 className="font-display text-sm font-bold uppercase tracking-[0.06em]">
-                Screenshots
-              </h2>
+            <section id="screenshots" className="space-y-6">
+              <SectionHeading>Screenshots</SectionHeading>
               {gallery.map((shot) => (
                 <ScreenshotFigure key={shot.id} shot={shot} />
               ))}
@@ -250,9 +246,18 @@ export function ModulePage() {
         />
       </article>
 
-      <ModuleMiniMap sections={miniSections} />
+      <NextStepBar
+        moduleId={moduleId}
+        stepIds={stepIds}
+        checkedSteps={progress.buildSteps}
+        tryItDone={progress.tryItDone}
+        quizPassed={isQuizPassed(progress, passPercent)}
+        completed={progress.completed}
+        onFinishStep={(stepId) => onToggleStep(stepId, true)}
+        onMarkComplete={onMarkComplete}
+      />
 
       <Celebration active={celebrate} onDone={() => setCelebrate(false)} />
-    </div>
+    </>
   )
 }

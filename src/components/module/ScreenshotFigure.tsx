@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react'
 import type { Screenshot } from '../../content/types'
+import { Icon } from '../ui/Icon'
 
 /** Captures are about 1024px wide, so the full-size view enlarges them to keep small text legible. */
 const ZOOM = 1.75
@@ -32,12 +33,12 @@ export function ScreenshotFigure({ shot }: { shot: Screenshot }) {
   }, [open])
 
   return (
-    <figure className="overflow-hidden rounded-block border border-line bg-card">
+    <figure>
       <button
         ref={openerRef}
         type="button"
         onClick={() => setOpen(true)}
-        className="group relative block w-full cursor-zoom-in"
+        className="group relative block w-full cursor-zoom-in overflow-hidden rounded-block border border-line bg-white"
         aria-haspopup="dialog"
       >
         <img
@@ -48,33 +49,32 @@ export function ScreenshotFigure({ shot }: { shot: Screenshot }) {
           className="block h-auto w-full"
           loading="lazy"
         />
-        <span className="absolute right-2 top-2 rounded-pill bg-ink/80 px-2.5 py-1 font-mono text-[11px] text-white opacity-90 group-hover:opacity-100 print:hidden">
+        <span className="absolute bottom-2 right-2 flex items-center gap-1.5 rounded-md bg-[#1e2447]/85 px-2.5 py-1.5 text-xs text-white group-hover:bg-[#1e2447] print:hidden">
+          <Icon name="expand" className="size-3.5" />
           View full size
         </span>
       </button>
-      <figcaption className="border-t border-line px-4 py-2.5 font-mono text-[12.5px] text-muted">
-        {shot.caption}
-      </figcaption>
+      <figcaption className="mt-2 text-sm leading-normal text-muted">{shot.caption}</figcaption>
 
       {open ? (
         <div
           role="dialog"
           aria-modal="true"
           aria-labelledby={titleId}
-          className="fixed inset-0 z-50 flex flex-col bg-ink/90 p-3 sm:p-6 print:hidden"
+          className="fixed inset-0 z-[60] flex flex-col bg-[#12162b]/95 p-3 sm:p-6 print:hidden"
           onClick={(e) => {
             if (e.target === e.currentTarget) setOpen(false)
           }}
         >
           <div className="mb-3 flex items-start justify-between gap-3 text-white">
-            <p id={titleId} className="font-mono text-xs sm:text-sm">
+            <p id={titleId} className="text-sm">
               {shot.caption}
             </p>
             <button
               ref={closeRef}
               type="button"
               onClick={() => setOpen(false)}
-              className="shrink-0 rounded-pill border border-white/60 px-3 py-1 font-mono text-xs uppercase tracking-wide hover:bg-white/10"
+              className="h-10 shrink-0 rounded-block border border-white/60 px-4 text-sm font-semibold hover:bg-white/10"
             >
               Close
             </button>

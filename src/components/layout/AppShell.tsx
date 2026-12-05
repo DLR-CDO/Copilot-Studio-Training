@@ -4,6 +4,8 @@ import { BUILT_BY } from '../../content/support'
 import { Sidebar } from './Sidebar'
 import { TopBar } from './TopBar'
 import { SearchDialog } from './SearchDialog'
+import { SaveLinkDialog } from './SaveLinkDialog'
+import { hasSavedLink } from '../../lib/savedLink'
 import { useLearner } from '../../lib/useLearner'
 import { useHashHighlight } from '../../lib/useHashHighlight'
 
@@ -11,6 +13,7 @@ export function AppShell() {
   const [sidebarOpen, setSidebarOpen] = useState(false)
   const [settingsOpen, setSettingsOpen] = useState(false)
   const [searchOpen, setSearchOpen] = useState(false)
+  const [saveLinkOpen, setSaveLinkOpen] = useState(() => !hasSavedLink())
   const { state, setFreeRoam, setTheme, dismissNotice, syncError, session } = useLearner()
   const user = session.mode === 'server' ? session.user : null
 
@@ -31,21 +34,26 @@ export function AppShell() {
     <div className="min-h-screen bg-paper">
       <a
         href="#main-content"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-violet focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-50 focus:rounded-pill focus:bg-violet focus:px-4 focus:py-2 focus:text-on-violet"
       >
         Skip to content
       </a>
 
       <TopBar
         onOpenSidebar={() => setSidebarOpen(true)}
+        sidebarOpen={sidebarOpen}
         onOpenSettings={() => setSettingsOpen(true)}
         onOpenSearch={() => setSearchOpen(true)}
       />
 
-      <div className="mx-auto flex max-w-[1400px]">
-        <Sidebar open={sidebarOpen} onClose={() => setSidebarOpen(false)} />
+      <div className="mx-auto flex max-w-[1320px]">
+        <Sidebar
+          open={sidebarOpen}
+          onClose={() => setSidebarOpen(false)}
+          onOpenSaveLink={() => setSaveLinkOpen(true)}
+        />
 
-        <main id="main-content" className="min-w-0 flex-1 px-4 py-6 sm:px-6 lg:px-8">
+        <main id="main-content" className="min-w-0 flex-1 px-5 py-8 sm:px-8 lg:px-12 lg:py-12">
           {syncError ? (
             <div
               role="alert"
@@ -72,9 +80,9 @@ export function AppShell() {
 
           <Outlet />
 
-          <footer className="mx-auto mt-12 max-w-3xl border-t border-line pt-4 text-center font-mono text-xs text-muted print:hidden">
+          <footer className="mx-auto mt-12 max-w-[720px] text-sm text-muted print:hidden">
             Built by {BUILT_BY} ·{' '}
-            <Link to="/help" className="text-violet underline">
+            <Link to="/help" className="text-violet-text underline underline-offset-2">
               Help and support
             </Link>
           </footer>
@@ -121,8 +129,8 @@ export function AppShell() {
               <span>
                 <span className="font-display font-semibold">Dark mode</span>
                 <span className="mt-1 block text-sm text-muted">
-                  Dark is the default look. Turn this off for the light paper background. Your
-                  choice is saved in this browser.
+                  Light is the default look. Turn this on for a dark background. Your choice is
+                  saved in this browser.
                 </span>
               </span>
             </label>
@@ -146,6 +154,8 @@ export function AppShell() {
       ) : null}
 
       <SearchDialog open={searchOpen} onClose={() => setSearchOpen(false)} />
+
+      {saveLinkOpen ? <SaveLinkDialog onClose={() => setSaveLinkOpen(false)} /> : null}
     </div>
   )
 }

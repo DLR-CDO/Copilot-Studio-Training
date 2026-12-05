@@ -1,125 +1,83 @@
-import { NavLink } from 'react-router-dom'
+import { Link } from 'react-router-dom'
 import { useLearner } from '../../lib/useLearner'
-import { overallCompletionRatio } from '../../lib/progress'
-import { ProgressRing } from './ProgressRing'
+import { Icon } from '../ui/Icon'
 
 interface TopBarProps {
   onOpenSidebar: () => void
+  sidebarOpen: boolean
   onOpenSettings: () => void
   onOpenSearch: () => void
 }
 
-export function TopBar({ onOpenSidebar, onOpenSettings, onOpenSearch }: TopBarProps) {
-  const { state, setTheme, session, serverStatus } = useLearner()
-  const ratio = overallCompletionRatio(state)
-  const isDark = state.theme === 'dark'
+function logoUrl(): string {
+  const base = import.meta.env.BASE_URL.endsWith('/')
+    ? import.meta.env.BASE_URL
+    : `${import.meta.env.BASE_URL}/`
+  return `${base}assets/digital-realty-logo.png`
+}
+
+export function TopBar({ onOpenSidebar, sidebarOpen, onOpenSettings, onOpenSearch }: TopBarProps) {
+  const { session, serverStatus } = useLearner()
   const user = session.mode === 'server' ? session.user : null
-  const navItems = [
-    { to: '/', label: 'Home' },
-    { to: '/progress', label: 'Progress' },
-    ...(user ? [{ to: '/certificate', label: 'My Certificate' }] : []),
-    { to: '/glossary', label: 'Glossary' },
-    { to: '/cheatsheet', label: 'Cheat sheet' },
-    { to: '/resources', label: 'Resources' },
-    { to: '/help', label: 'Help' },
-    ...(user?.isAdmin ? [{ to: '/admin/completions', label: 'Admin' }] : []),
-  ]
 
   return (
-    <header className="sticky top-0 z-40 border-b border-line bg-card/95 backdrop-blur print:hidden">
-      <div className="mx-auto flex max-w-[1400px] items-center gap-3 px-4 py-3 sm:px-6">
+    <header className="sticky top-0 z-40 border-b border-line bg-card print:hidden">
+      <div className="flex h-16 items-center gap-2 px-4 sm:gap-4 lg:px-6">
         <button
           type="button"
-          className="rounded-pill border border-line px-3 py-1.5 font-mono text-xs uppercase tracking-wide lg:hidden"
+          className="-ml-2 grid size-11 place-items-center rounded-block hover:bg-hover lg:hidden"
           onClick={onOpenSidebar}
-          aria-label="Open module navigation"
+          aria-label="Open course navigation"
+          aria-expanded={sidebarOpen}
         >
-          Menu
+          <Icon name="menu" />
         </button>
 
-        <div className="min-w-0 flex-1">
-          <p className="hidden font-mono text-[11px] uppercase tracking-[0.14em] text-teal sm:block">
-            Digital Realty
-          </p>
-          <p className="font-display text-base font-bold leading-tight sm:truncate sm:text-xl">
-            <span className="sm:hidden">Copilot Studio Fundamentals</span>
-            <span className="hidden sm:inline">
-              Copilot Studio Fundamentals: Build Your First Agent
-            </span>
-          </p>
-        </div>
+        {/* The logo file is black on white, so it keeps a white plate in dark mode. */}
+        <Link to="/" aria-label="Digital Realty, course home" className="shrink-0 rounded bg-white">
+          <img
+            src={logoUrl()}
+            width={680}
+            height={265}
+            alt="Digital Realty"
+            className="h-7 w-auto sm:h-[34px]"
+          />
+        </Link>
+
+        <p className="min-w-0 flex-1 truncate font-semibold sm:border-l sm:border-line sm:pl-4">
+          <span className="sm:hidden">Copilot Studio Fundamentals</span>
+          <span className="hidden sm:inline">
+            Copilot Studio Fundamentals: Build Your First Agent
+          </span>
+        </p>
 
         <button
           type="button"
           onClick={onOpenSearch}
-          className="inline-flex shrink-0 items-center gap-2 rounded-pill border border-line px-3 py-1.5 font-mono text-xs text-muted hover:border-violet hover:text-ink"
+          className="flex size-11 shrink-0 items-center justify-center gap-2.5 rounded-block text-ink hover:bg-hover md:h-10 md:w-64 md:justify-start md:border md:border-line md:bg-paper md:px-3 md:text-muted md:hover:border-field md:hover:bg-paper"
           aria-label="Search course (Ctrl+K)"
         >
-          <span aria-hidden="true">⌕</span>
-          <span className="hidden sm:inline">Search</span>
-          <kbd className="hidden rounded border border-line px-1.5 py-0.5 text-[10px] sm:inline">
-            Ctrl+K
+          <Icon name="search" />
+          <span className="hidden flex-1 text-left md:inline">Search</span>
+          <kbd className="hidden rounded border border-line bg-card px-1.5 py-px font-body text-xs md:inline">
+            Ctrl K
           </kbd>
         </button>
 
-        <button
-          type="button"
-          onClick={() => setTheme(isDark ? 'light' : 'dark')}
-          className="hidden rounded-pill border border-line px-3 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-violet sm:inline-block"
-          aria-label={isDark ? 'Switch to light mode' : 'Switch to dark mode'}
-          aria-pressed={isDark}
-          title={isDark ? 'Light mode' : 'Dark mode'}
-        >
-          {isDark ? 'Light' : 'Dark'}
-        </button>
+        {user ? (
+          <p className="hidden max-w-[12rem] truncate text-sm md:block" title={user.email}>
+            {serverStatus?.name || user.email}
+          </p>
+        ) : null}
 
         <button
           type="button"
           onClick={onOpenSettings}
-          className="rounded-pill border border-line px-3 py-1.5 font-mono text-xs uppercase tracking-wide hover:border-violet"
+          className="h-10 shrink-0 rounded-block px-3 text-sm hover:bg-hover"
         >
           Settings
         </button>
-
-        <span className="hidden sm:block">
-          <ProgressRing ratio={ratio} size={40} />
-        </span>
-
-        {user ? (
-          <div className="hidden min-w-0 max-w-[14rem] shrink text-right sm:block">
-            <p className="truncate text-sm font-semibold" title={user.email}>
-              {serverStatus?.name || user.email}
-            </p>
-            <a
-              href={user.logoutUrl}
-              className="font-mono text-[11px] uppercase tracking-wide text-muted hover:text-ink"
-            >
-              Sign out
-            </a>
-          </div>
-        ) : null}
       </div>
-
-      <nav
-        className="hidden border-t border-line bg-paper/80 px-4 py-2 sm:block sm:px-6"
-        aria-label="Site sections"
-      >
-        <ul className="mx-auto flex max-w-[1400px] flex-wrap gap-x-4 gap-y-1 font-mono text-xs uppercase tracking-wide">
-          {navItems.map((item) => (
-            <li key={item.to}>
-              <NavLink
-                to={item.to}
-                className={({ isActive }) =>
-                  isActive ? 'text-violet' : 'text-muted hover:text-ink'
-                }
-                end={item.to === '/'}
-              >
-                {item.label}
-              </NavLink>
-            </li>
-          ))}
-        </ul>
-      </nav>
     </header>
   )
 }

@@ -3,8 +3,7 @@ import type { InlineToken } from '../../content/types'
 import { getGlossaryTerm } from '../../content/glossary'
 import { Pill } from '../ui/Pill'
 
-const chipClass =
-  'mx-0.5 inline-block rounded-pill border border-teal/40 bg-teal-soft px-2 py-0.5 font-medium text-teal'
+const termClass = 'underline decoration-teal decoration-dotted decoration-2 underline-offset-4'
 
 interface RichTextProps {
   tokens: InlineToken[]
@@ -28,7 +27,7 @@ export function RichText({ tokens, inLabel = false }: RichTextProps) {
         }
         if (inLabel) {
           return (
-            <span key={i} className={chipClass}>
+            <span key={i} className={termClass}>
               {token.text}
             </span>
           )
@@ -48,7 +47,7 @@ function KeywordChip({ text, termId }: { text: string; termId?: string }) {
     <span className="relative inline-block">
       <button
         type="button"
-        className={`${chipClass} hover:border-teal`}
+        className={`${termClass} hover:text-teal-text hover:decoration-solid aria-expanded:text-teal-text aria-expanded:decoration-solid`}
         aria-expanded={open}
         aria-controls={panelId}
         onClick={() => setOpen((v) => !v)}
@@ -60,10 +59,10 @@ function KeywordChip({ text, termId }: { text: string; termId?: string }) {
         <span
           id={panelId}
           role="tooltip"
-          className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-64 rounded-inner border border-line bg-card p-3 text-left text-sm shadow-lg"
+          className="pointer-events-none absolute bottom-full left-0 z-20 mb-2 w-72 max-w-[80vw] rounded-block border border-line bg-card p-4 text-left text-sm font-normal leading-normal text-ink shadow-[0_12px_28px_-8px_rgb(18_22_43/0.35)]"
         >
-          <span className="block font-display font-semibold">{term.term}</span>
-          <span className="mt-1 block text-muted">{term.definition}</span>
+          <span className="block font-semibold">{term.term}</span>
+          <span className="mt-1 block text-ink-soft">{term.definition}</span>
         </span>
       ) : null}
     </span>

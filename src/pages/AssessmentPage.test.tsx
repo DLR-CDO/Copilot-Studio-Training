@@ -7,9 +7,11 @@ import App from '../App'
 import { FINAL_ASSESSMENT_SIZE } from '../lib/assessments'
 import { expectQuestionGroupsNamed, seriousViolations } from '../test/a11y'
 import { installFakeServer } from '../test/fakeServer'
+import { rememberSavedLink } from '../lib/savedLink'
 
 beforeEach(() => {
   localStorage.clear()
+  rememberSavedLink()
 })
 
 afterEach(() => {

@@ -27,6 +27,9 @@ yarn-error.log*
 pnpm-debug.log*
 lerna-debug.log*
 
+# Impeccable design hook cache
+.impeccable/hook.cache.json
+
 # Env
 .env
 .env.*

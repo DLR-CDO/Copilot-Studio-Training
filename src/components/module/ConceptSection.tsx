@@ -2,6 +2,7 @@ import type { ConceptBlock } from '../../content/types'
 import { RichText } from './RichText'
 import { ScreenshotFigure } from './ScreenshotFigure'
 import { Table } from '../ui/Table'
+import { SectionHeading } from './SectionHeading'
 
 interface ConceptSectionProps {
   blocks: ConceptBlock[]
@@ -21,11 +22,11 @@ function ConceptBlocks({ blocks }: { blocks: ConceptBlock[] }) {
         }
         if (block.type === 'list') {
           return (
-            <ul key={i} className="space-y-2">
+            <ul key={i} className="space-y-2.5">
               {block.items.map((item, j) => (
-                <li key={j} className="relative pl-7">
+                <li key={j} className="relative pl-6">
                   <span
-                    className="absolute left-1 top-[0.55rem] size-3 rounded-full border-[2.5px] border-teal"
+                    className="absolute left-1 top-[0.7em] size-1.5 rounded-full bg-teal"
                     aria-hidden="true"
                   />
                   <RichText tokens={item} />
@@ -45,19 +46,17 @@ function ConceptBlocks({ blocks }: { blocks: ConceptBlock[] }) {
 
 export function ConceptSection({ blocks, goodToKnow }: ConceptSectionProps) {
   return (
-    <section id="concept" className="scroll-mt-28">
-      <h2 className="mb-3 font-display text-sm font-bold uppercase tracking-[0.06em]">
-        In plain words
-      </h2>
-      <div className="space-y-4 text-[15.5px]">
+    <section id="concept" className="scroll-mt-24">
+      <SectionHeading>In plain words</SectionHeading>
+      <div className="space-y-4">
         <ConceptBlocks blocks={blocks} />
       </div>
       {goodToKnow && goodToKnow.length > 0 ? (
-        <details className="mt-5 rounded-block border border-line bg-paper px-4 py-3">
-          <summary className="cursor-pointer font-display text-sm font-semibold">
+        <details className="mt-5 border-y border-line open:pb-4">
+          <summary className="cursor-pointer py-2.5 font-semibold">
             Good to know <span className="font-normal text-muted">(not on the quiz)</span>
           </summary>
-          <div className="mt-3 space-y-4 text-[15px] text-muted">
+          <div className="mt-2 space-y-4 text-ink-soft">
             <ConceptBlocks blocks={goodToKnow} />
           </div>
         </details>
