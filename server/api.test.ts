@@ -12,6 +12,7 @@ import { answersFor } from './testing'
 const config: ServerConfig = {
   authMode: 'swa',
   allowedEmailDomain: 'example.com',
+  allowedEmails: new Set(['guest@partner.test']),
   adminEmails: new Set(['admin@example.com']),
   publicBaseUrl: 'https://academy.example.test',
   mockUsers: [],
@@ -175,6 +176,16 @@ describe('sign-in', () => {
       expect(res.status).toBe(403)
       expect(parse(res).error).toContain('@example.com')
     }
+  })
+
+  it('lets in guests listed in ALLOWED_EMAILS, case-insensitively, but no one else from their domain', async () => {
+    expect((await get('/api/me', principal('Guest@Partner.test'))).status).toBe(200)
+    expect((await get('/api/me', principal('other@partner.test'))).status).toBe(403)
+  })
+
+  it('does not let guests become admins', async () => {
+    const res = await sendJson('POST', '/api/admin/admins', { email: 'guest@partner.test' }, admin)
+    expect(parse(res).error).toBe('Only @example.com accounts can be admins.')
   })
 
   it('accepts only Microsoft sign-ins, not GitHub', async () => {

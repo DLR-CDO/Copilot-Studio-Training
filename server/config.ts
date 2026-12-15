@@ -3,6 +3,8 @@ export interface ServerConfig {
   authMode: 'swa' | 'mock'
   /** Only accounts whose sign-in email ends in @<domain> may use the course. */
   allowedEmailDomain: string
+  /** Individual accounts outside the domain that may also use the course (guests). */
+  allowedEmails: Set<string>
   storageConnectionString?: string
   adminEmails: Set<string>
   publicBaseUrl?: string
@@ -50,6 +52,7 @@ export function loadConfig(env: NodeJS.ProcessEnv): ServerConfig {
     allowedEmailDomain: (env.ALLOWED_EMAIL_DOMAIN?.trim() || defaultDomain)
       .toLowerCase()
       .replace(/^@/, ''),
+    allowedEmails: parseEmailList(env.ALLOWED_EMAILS),
     storageConnectionString,
     adminEmails: parseEmailList(env.ADMIN_EMAILS),
     publicBaseUrl: env.PUBLIC_BASE_URL?.trim().replace(/\/+$/, '') || undefined,

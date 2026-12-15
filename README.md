@@ -21,6 +21,7 @@ App settings (Static Web App → Settings → Environment variables; never commi
 | Setting | Purpose |
 | --- | --- |
 | `AZURE_STORAGE_CONNECTION_STRING` | Table Storage connection (secret) |
+| `ALLOWED_EMAILS` | Comma-separated outside accounts (for example Microsoft partners) that may also take the course. They can't be made admins. |
 | `ADMIN_EMAILS` | Comma-separated admin emails for the CSV export |
 | `ALLOWED_EMAIL_DOMAIN` | `digitalrealty.com` |
 | `PUBLIC_BASE_URL` | Address printed in certificate verification links (`https://copilotstudio-academy.azurewebsites.net`) |

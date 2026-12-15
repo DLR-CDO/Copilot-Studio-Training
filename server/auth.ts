@@ -75,7 +75,8 @@ export function identify(
   const principal = principalForRequest(headers, config)
   if (!principal) return { kind: 'anonymous' }
   const { email, roles } = principal
-  if (!email.endsWith(`@${config.allowedEmailDomain}`)) return { kind: 'wrong-domain', email }
+  const allowed = email.endsWith(`@${config.allowedEmailDomain}`) || config.allowedEmails.has(email)
+  if (!allowed) return { kind: 'wrong-domain', email }
   return { kind: 'signed-in', user: { email, roles } }
 }
 
